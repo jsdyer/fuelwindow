@@ -9,6 +9,7 @@ import shutil
 import tempfile
 from urllib.parse import urlsplit
 
+from city_trip_page import write_city_page
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,6 +116,7 @@ def build(root=ROOT):
         (stage / filename).write_text(add_search_metadata(case_page, case_tool, category="FinanceApplication"), encoding="utf-8")
         page = add_search_metadata(page, tool, category="FinanceApplication")
         index.write_text(page, encoding="utf-8")
+        write_city_page(stage, tool, {k: v if on_coolcode else "" for k, v in reporting.items()})
         version_assets(stage)
         (stage / ".nojekyll").touch()
         if output.exists():

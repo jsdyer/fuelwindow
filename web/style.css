@@ -6,3 +6,5 @@
 .task-links a { color: inherit; text-decoration: underline; text-underline-offset: .18em; font: inherit; }
 .task-links a:first-child { font-weight: bold; }
 h1 { overflow-wrap: anywhere; }
+
+.city-table table{min-width:0}.city-table tbody th{text-align:left;text-transform:none;background:transparent;letter-spacing:normal;font-size:inherit}.city-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}

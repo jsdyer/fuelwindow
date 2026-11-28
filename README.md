@@ -3,8 +3,12 @@
 [Open Fuel Window](https://coolcode.ca/fuelwindow/) compares regulated fuel prices in Nova Scotia and Prince Edward Island, calculates a fill or trip, and saves dated vehicle or heating-oil plans privately in the browser.
 
 <!-- coolcode:guide -->
+The Canadian city trip calculator compares the cost of the same fuel volume at two published city prices or estimates a trip at one city’s price. Enter kilometres and L/100 km. The monthly city averages come from Statistics Canada, independently of the regulated prices below.
+
 Fuel Window includes all six Nova Scotia pricing zones for self-serve regular gasoline and diesel; PEI adds self/full-serve regular, mid-grade, premium and diesel plus the after-tax furnace-oil maximum. Prices are official regulated limits, not live station quotes or forecasts. Editions and successful check dates are separate. Enter litres, distance and consumption to estimate a budget; optional saved plans retain their original source edition and can be exported/imported as JSON. Calculations and saved plans stay in your browser. Public sources are checked twice daily and an unavailable source retains its prior good prices with a visible warning.
 <!-- /coolcode:guide -->
+
+[Canadian city trip fuel cost](https://coolcode.ca/fuelwindow/city-trip-cost.html) uses up to 24 published months of regular, self-serve unleaded gasoline observations from [Statistics Canada table 18-10-0001-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101). It excludes the Canada aggregate and preserves the combined reporting areas as published. Select a month, enter the entire trip distance and use one or two city prices. Each price applies to all litres of the trip in its own scenario. The calculator uses scenario prices and an entered distance; it does not look up routes or station prices.
 
 ## Sources and meanings
 
@@ -19,6 +23,8 @@ The initial capture contains 21 rows from November 24, 2026. Future counts deriv
 ## Privacy
 
 The page fetches public JSON from its own path. Visitor inputs never go to fuel providers. Only clicking Save writes to `coolcode:fuelwindow:plans` in localStorage. Refreshes preserve saves; private browsing, storage restrictions or clearing site data may remove them. Export JSON backups. Import validates bounded size/schema/numbers; older coverage remains readable. Clear saved removes only this app's records. Shared CoolCode metrics/report controls retain their existing behaviour.
+
+The existing twice-daily refresh runs `scripts/city_prices.py` separately from the regulated price collector. It reads the complete official CSV archive and replaces only `web/data/city-prices.json` after validating period, grade, units, city vector IDs and values. A failed download marks this edition retained and preserves its successful check and observation dates. Missing observations remain absent from that month’s choices. The published `edition` is the price month; `checked_at` records the last successful retrieval and `city_count` counts areas with a price in that edition.
 
 ## Expand or customize
 
@@ -41,7 +47,7 @@ Builds are offline, publishing only `web/` to ignored `dist/`. HTML, CSS, import
 
 `.github/workflows/pages.yml` checks sources at **07:19 and 19:19 UTC daily**, with `workflow_dispatch`. Push/PR builds use committed snapshots without network collection. Scheduled/manual runs validate, commit `web/data`, and deploy in the same workflow; they do not rely on a bot commit triggering another run. `.github/workflows/schedule-guard.yml` renews only the declared collector and itself. No API keys, Worker endpoint or repository secrets are needed.
 
-Probe `/fuelwindow/data/prices.json`: inspect each `sources[].checked_at` (warn after 48 hours), `sources[].status`, `row_count` and `prices[].effective_date`. Top-level attempt time is not successful freshness. Register the workflow/guard with the central watchdog; a selected-repository GitHub App installation must include this repo.
+Probe `/fuelwindow/data/prices.json`: inspect each `sources[].checked_at` (warn after 48 hours), `sources[].status`, `row_count` and `prices[].effective_date`. Top-level attempt time is not successful freshness. Also probe <code>/fuelwindow/data/city-prices.json</code> for a last successful <code>checked_at</code> within 48 hours, a positive <code>city_count</code> and status <code>ok</code>. Its observation <code>edition</code> advances monthly. Register the workflow/guard with the central watchdog; a selected-repository GitHub App installation must include this repo.
 
 ## Ready-to-use example
 

@@ -58,7 +58,30 @@ def main():
     assert case_page.locator('link[rel="canonical"]').get_attribute('href') == 'https://coolcode.ca/fuelwindow/pei-fill-up.html'
     assert case_page.locator('h1').inner_text() in case_page.title()
     assert case_page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    city_url=f'http://127.0.0.1:{server.server_port}/fuelwindow/city-trip-cost.html'
+    cities=json.loads((ROOT/'web/data/city-prices.json').read_text())
+    published=[c for c in cities['cities'] if cities['edition'] in c['prices']]
+    city=browser.new_page(viewport={'width':320,'height':720})
+    city.goto(city_url)
+    city.locator('#trip-form').wait_for()
+    assert city.locator('#first-city option').count()==len(published)
+    city.locator('#km').fill('6000')
+    city.locator('#efficiency').fill('8')
+    for selector, area in [('#first-city',published[0]),('#second-city',published[1])]:
+     city.locator(selector).select_option(area['id'])
+    assert '480 L' in city.locator('#fuel-used').inner_text()
+    for i in (0,1):
+     assert f"${480*published[i]['prices'][cities['edition']]/100:,.2f}"==city.locator('#trip-options strong').nth(i).inner_text()
+    city.locator('#km').fill('')
+    assert city.locator('#trip-options strong').count()==0
+    assert city.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert city.evaluate('localStorage.length')==0
+    offline=browser.new_page(java_script_enabled=False)
+    offline.goto(city_url)
+    assert offline.locator('tbody tr').count()==len(published)
+    assert offline.locator('a[href*="pid=1810000101"]').is_visible()
+    assert offline.locator('link[rel="canonical"]').get_attribute('href')=='https://coolcode.ca/fuelwindow/city-trip-cost.html'
     browser.close()
-   print('Browser checks passed: subpath, source data, calculations, safe saved plans, reload, JSON export/import and mobile layout')
+   print('Browser checks passed: subpath, source data, calculations, safe saved plans, reload, JSON export/import, mobile layout, monthly city trip estimates and the no-JavaScript price table')
   finally:server.shutdown()
 if __name__=='__main__':main()

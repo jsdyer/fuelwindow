@@ -1,0 +1,25 @@
+<!doctype html><html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate a Canadian trip’s gasoline budget from your distance, fuel economy and Statistics Canada’s monthly city averages.">
+<title>Trip Fuel Cost Using Canadian City Gas Prices · Fuel Window</title>
+<link rel="stylesheet" href="./style.css">
+</head><body data-tool-id="fuelwindow">
+<a class="skip" href="#main">Skip to content</a><header><a href="./">Fuel Window</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
+<main id="main"><h1>What will my trip cost in gasoline?</h1>
+<p class="hint" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+<p class="intro">Enter your driving distance and fuel economy. Choose one city’s monthly average for regular self-serve gasoline, or compare what the same fuel would cost at two cities’ prices.</p>
+<p id="city-status">{{EDITION}}</p>
+<form id="trip-form" class="workspace" hidden><div class="controls"><h2>Your trip</h2>
+<label for="km">Total driving distance (km)</label><input id="km" type="number" inputmode="decimal" step="any" min="0" max="100000" value="500">
+<label for="efficiency">Fuel consumption (L/100 km)</label><input id="efficiency" type="number" inputmode="decimal" min="0.1" max="200" step="any" value="8">
+<label for="trip-month">Price month</label><select id="trip-month"></select>
+<label for="first-city">Use this city's price</label><select id="first-city"></select>
+<label for="second-city">Compare with another city (optional)</label><select id="second-city"></select></div>
+<div class="results" aria-live="polite"><h2>Estimated gasoline cost</h2><p id="fuel-used"></p><div id="trip-options" class="metrics"></div><p id="trip-message" class="note"></p></div></form>
+<noscript><p>To calculate the trip by hand, multiply your kilometres by your L/100 km and divide by 100. Multiply those litres by the city’s price in cents per litre and divide by 100 for Canadian dollars.</p></noscript>
+<section><h2>Monthly regular gasoline prices by city</h2>
+<div class="table-wrap city-table"><table><caption>{{MONTH}} · regular unleaded, self-service · Canadian cents per litre</caption><thead><tr><th scope="col">City or published area</th><th scope="col">Average ¢/L</th></tr></thead><tbody>{{CITY_ROWS}}</tbody></table></div></section>
+<section><h2>Where these prices come from</h2><p>Statistics Canada publishes one average per reporting area and month. A two-city comparison prices your entire fuel volume twice. Actual stops, prices and consumption will vary. Enter a round-trip distance if you want the return included. The example distance is editable and does not measure a route.</p>
+<p>Your numbers stay in this tab. <a href="{{SOURCE_TABLE}}">Statistics Canada table 18-10-0001-01</a> · <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a> · <a href="./">See regulated price limits for Nova Scotia and PEI</a></p></section></main>
+<footer><a href="https://coolcode.ca/">CoolCode.ca</a>{{ISSUE_LINK}}</footer><script type="application/json" id="city-data">{{CITY_DATA}}</script>
+<script type="module" src="./city-trip.mjs"></script>{{VISIT_COUNTER}}</body></html>

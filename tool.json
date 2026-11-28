@@ -1,14 +1,17 @@
 {
   "id": "fuelwindow",
   "title": "Fuel Window",
-  "description": "Compare regulated fuel prices in Nova Scotia and PEI, estimate a fill or trip, and keep private vehicle budgets.",
+  "description": "Estimate Canadian trip fuel costs using monthly city gasoline prices, compare regulated fuel limits in Nova Scotia and PEI, and keep private vehicle budgets.",
   "category": "money",
   "tags": [
     "fuel",
     "Nova Scotia",
     "PEI",
     "trip cost",
-    "heating oil"
+    "heating oil",
+    "Canada",
+    "Statistics Canada",
+    "gasoline prices"
   ],
   "icon": "wallet",
   "url": "/fuelwindow/",
@@ -17,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Official Nova Scotia Energy Board and PEI IRAC regulated prices, checked twice daily; calculations stay in your browser.",
+    "detail": "Statistics Canada monthly regular self-serve city averages and the Nova Scotia and PEI regulated limits are checked twice daily. Trip inputs stay in your browser.",
     "cadence": "Twice daily"
   }
 }
