@@ -14,7 +14,7 @@ $('import').onchange=async()=>{try{const f=$('import').files[0];if(!f)return;if(
 $('clear').onclick=()=>{plans=[];persist();saved();$('status').textContent='Saved plans cleared from this browser.';};
 for(const id of ['price','litres','distance','consumption'])$(id).addEventListener('input',render);$('filter').addEventListener('input',table);
 try{[snapshot,config]=await Promise.all([fetch('./data/prices.json').then(r=>{if(!r.ok)throw new Error('Price snapshot is unavailable.');return r.json();}),fetch('./config.json').then(r=>r.json())]);rows=snapshot.sources.flatMap(s=>s.prices);for(const r of rows){const o=text('option',label(r));o.value=r.id;$('price').append(o);}const peiFill = document.body.dataset.useCase === 'pei-fill-up';
-const firstPrice = peiFill ? 'pei-island-regular-self' : config.default_price;
+const firstPrice = peiFill ? 'pei-island-regular-self' : (new URLSearchParams(location.search).get('price') || config.default_price);
 if (peiFill && !rows.some(r=>r.id===firstPrice)) throw new Error('PEI regular self-serve is unavailable in this snapshot.');
 $('price').value=rows.some(r=>r.id===firstPrice)?firstPrice:rows[0].id;
 for(const id of ['litres','distance','consumption'])$(id).value=config[id];

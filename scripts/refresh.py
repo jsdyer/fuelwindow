@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,7 +66,42 @@ def pei_html(html):
             target['change_basis']='maximum' if fuel=='furnace' else 'minimum'
     return rows
 
-ADAPTERS={'ns_html':ns_html,'pei_html':pei_html}
+def nb_schedule(text):
+    """Read the Board's regular and diesel self-serve Maximum Total Price column."""
+    if 'New Brunswick Maximum Allowable Prices' not in text or 'All prices are in cents per litre' not in text:
+        raise ValueError('Missing New Brunswick schedule heading or units')
+    issued = re.search(r'in effect commencing[^\n]*?([A-Z][a-z]+ \d{1,2}, \d{4})', text)
+    if not issued or '(incl. HST)' not in text or 'Grand Manan' not in text:
+        raise ValueError('Missing price date, tax basis or delivery exception')
+    # With PDF layout preserved, the grade begins the block, service identifies
+    # the row, and the final figure on the cost line is the HST-inclusive total.
+    blocks = re.split(r'(?=^\s*(?:Regular Gasoline|Mid-grade Gasoline|Premium Gasoline|Ultra-Low Sulphur|Furnace Oil)\b)', text, flags=re.M)
+    rows = []
+    for block in blocks:
+        grade = re.match(r'\s*(Regular Gasoline|Ultra-Low Sulphur)\b', block)
+        if not grade or not re.search(r'^\s*Self-Serve\b', block, re.M):
+            continue
+        maximum = re.search(r'\bto maximum of\s+(\d+\.\d+)\s*$', block, re.M)
+        if not maximum:
+            raise ValueError('Missing NB maximum total price')
+        fuel = 'regular' if grade[1] == 'Regular Gasoline' else 'diesel'
+        rows.append({'id': f'nb-standard-{fuel}-self', 'province': 'NB',
+                     'zone': 'Standard delivery allowance (excludes Grand Manan)',
+                     'fuel': fuel, 'service': 'self', 'min': None,
+                     'max': amount(maximum[1]), 'effective_date': date(issued[1])})
+    if {r['fuel'] for r in rows} != {'regular', 'diesel'} or len(rows) != 2:
+        raise ValueError('Missing or repeated NB grade')
+    return rows
+
+def nb_pdf(body):
+    if not body.startswith(b'%PDF-'):
+        raise ValueError('Expected the dated NB price schedule PDF')
+    result = subprocess.run(['pdftotext', '-layout', '-', '-'], input=body, capture_output=True,
+                            check=True, timeout=20)
+    return nb_schedule(result.stdout.decode('utf-8'))
+
+ADAPTERS={'ns_html':lambda body:ns_html(body.decode('utf-8-sig')),
+          'pei_html':lambda body:pei_html(body.decode('utf-8-sig')), 'nb_pdf':nb_pdf}
 def validate(rows,expected):
     if len(rows)!=expected or len({r['id'] for r in rows})!=len(rows): raise ValueError('Incomplete or duplicate price table')
     for r in rows:
@@ -87,7 +123,7 @@ def collect(config,previous=None,fetch=None,now=None):
     fetch=fetch or download
     for source in config['sources']:
         try:
-            body=fetch(source['url']); rows=ADAPTERS[source['adapter']](body.decode('utf-8-sig'));validate(rows,source['expected_rows'])
+            body=fetch(source['url']); rows=ADAPTERS[source['adapter']](body);validate(rows,source['expected_rows'])
             old=prior.get(source['id']); editions={r['effective_date'] for r in rows}
             if old and min(editions)<min(r['effective_date'] for r in old['prices']): raise ValueError('Source edition moved backwards')
             entry={'id':source['id'],'label':source['label'],'url':source['url'],'checked_at':now,'status':'ok','sha256':hashlib.sha256(body).hexdigest(),'prices':rows}
@@ -109,7 +145,8 @@ def main():
     previous=json.loads(target.read_text()) if target.exists() else None
     fetch=None
     if args.fixture_dir:
-        fetch=lambda url:(args.fixture_dir/('fuel-ns.html' if 'nserbt.ca' in url else 'fuel-pei.html')).read_bytes()
+        fixture_files={s['url']:f"fuel-{s['id']}.{'pdf' if s['adapter']=='nb_pdf' else 'html'}" for s in config['sources']}
+        fetch=lambda url:(args.fixture_dir/fixture_files[url]).read_bytes()
     snapshot,failures=collect(config,previous,fetch)
     target.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.NamedTemporaryFile('w',dir=target.parent,delete=False) as f:

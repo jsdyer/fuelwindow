@@ -32,6 +32,7 @@ jobs:
       - name: Refresh official public data
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
+          command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
           python scripts/city_prices.py
           python scripts/refresh.py
       - name: Test the application

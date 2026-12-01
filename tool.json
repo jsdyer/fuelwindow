@@ -1,7 +1,7 @@
 {
   "id": "fuelwindow",
   "title": "Fuel Window",
-  "description": "Estimate Canadian trip fuel costs using monthly city gasoline prices, compare regulated fuel limits in Nova Scotia and PEI, and keep private vehicle budgets.",
+  "description": "Compare regulated pump prices in Nova Scotia, PEI and New Brunswick, explore Newfoundland and Labrador’s historical gas prices, or estimate a trip from Canadian city averages.",
   "category": "money",
   "tags": [
     "fuel",
@@ -11,7 +11,9 @@
     "heating oil",
     "Canada",
     "Statistics Canada",
-    "gasoline prices"
+    "gasoline prices",
+    "New Brunswick",
+    "Newfoundland and Labrador"
   ],
   "icon": "wallet",
   "url": "/fuelwindow/",
@@ -20,7 +22,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada monthly regular self-serve city averages and the Nova Scotia and PEI regulated limits are checked twice daily. Trip inputs stay in your browser.",
+    "detail": "Statistics Canada city averages and three provincial regulators’ latest fuel limits are checked twice daily. Newfoundland and Labrador’s separate historical series covers 2001–2019.",
     "cadence": "Twice daily"
   }
 }

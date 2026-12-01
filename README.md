@@ -1,14 +1,20 @@
 # Fuel Window
 
-[Open Fuel Window](https://coolcode.ca/fuelwindow/) compares regulated fuel prices in Nova Scotia and Prince Edward Island, calculates a fill or trip, and saves dated vehicle or heating-oil plans privately in the browser.
+[Open Fuel Window](https://coolcode.ca/fuelwindow/) compares regulated fuel prices in Nova Scotia, Prince Edward Island and New Brunswick, calculates a fill or trip, and saves dated vehicle or heating-oil plans privately in the browser.
 
 <!-- coolcode:guide -->
 The Canadian city trip calculator compares the cost of the same fuel volume at two published city prices or estimates a trip at one city’s price. Enter kilometres and L/100 km. The monthly city averages come from Statistics Canada, independently of the regulated prices below.
 
-Fuel Window includes all six Nova Scotia pricing zones for self-serve regular gasoline and diesel; PEI adds self/full-serve regular, mid-grade, premium and diesel plus the after-tax furnace-oil maximum. Prices are official regulated limits, not live station quotes or forecasts. Editions and successful check dates are separate. Enter litres, distance and consumption to estimate a budget; optional saved plans retain their original source edition and can be exported/imported as JSON. Calculations and saved plans stay in your browser. Public sources are checked twice daily and an unavailable source retains its prior good prices with a visible warning.
+In New Brunswick, use the self-serve regular or diesel cap for the standard delivery allowance. For older Newfoundland and Labrador prices, choose any published date in the separate 2001–2019 archive and compare the zone rows. Fuel Window includes all six Nova Scotia pricing zones for self-serve regular gasoline and diesel; PEI adds self/full-serve regular, mid-grade, premium and diesel plus the after-tax furnace-oil maximum. Prices are official regulated limits, not live station quotes or forecasts. Editions and successful check dates are separate. Enter litres, distance and consumption to estimate a budget; optional saved plans retain their original source edition and can be exported/imported as JSON. Calculations and saved plans stay in your browser. The latest-price sources are checked twice daily and an unavailable source retains its prior good prices with a visible warning.
 <!-- /coolcode:guide -->
 
 [Canadian city trip fuel cost](https://coolcode.ca/fuelwindow/city-trip-cost.html) uses up to 24 published months of regular, self-serve unleaded gasoline observations from [Statistics Canada table 18-10-0001-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101). It excludes the Canada aggregate and preserves the combined reporting areas as published. Select a month, enter the entire trip distance and use one or two city prices. Each price applies to all litres of the trip in its own scenario. The calculator uses scenario prices and an entered distance; it does not look up routes or station prices.
+
+## Atlantic price records
+
+[New Brunswick regular gasoline and diesel price caps](https://coolcode.ca/fuelwindow/results/new-brunswick-gas-diesel-prices/) shows the effective date, two self-serve maximum total prices including HST and the cost of a 50-litre fill. The board’s standard delivery allowance applies to those figures. Grand Manan has a different delivery allowance. Follow the linked dated schedule for its terms. [New Brunswick Energy and Utilities Board](https://nbeub.ca/petroleum)
+
+[Historical Newfoundland and Labrador gasoline price limits](https://coolcode.ca/fuelwindow/results/newfoundland-labrador-gas-price-history/) contains regular, self-serve gasoline limits on all 703 price dates from October 15, 2001 through January 31, 2019. The 28 published columns retain the original zone labels and geographic descriptions, including two different historical Zone 11 areas. Blank and N/A entries display as unavailable. The archive is a separate dataset from the current trip inputs. [Provincial catalogue and Open Government Licence](https://opendata.gov.nl.ca/public/opendata/page/?id=501&page-id=datasetdetails)
 
 ## Sources and meanings
 
@@ -30,8 +36,10 @@ The existing twice-daily refresh runs `scripts/city_prices.py` separately from t
 
 1. Edit `web/config.json` for default price ID, litres, distance, consumption, saved-plan limit (up to 100) and stale-check hours. Every published row becomes an option automatically; defaults do not limit coverage. Visitor vehicle names and valid numeric inputs are accepted within the displayed bounds.
 2. Edit `config/sources.json` for official URL, adapter, expected row count, download/time limits and retained-edition limit. Add jurisdictions by implementing a parser in `scripts/refresh.py`, registering it in `ADAPTERS`, and adding fixtures/failure tests. Never reuse another source's date or treat a maximum as a range.
-3. Run `python3 scripts/refresh.py`. Failed sources retain their old prices/check times with `status: retained`; initial failure without a capture aborts. Review `web/data/prices.json`. `--fixture-dir` is available for explicit offline experiments only.
+3. Install Poppler (`poppler-utils` on Ubuntu) for its `pdftotext` executable, then run `python3 scripts/refresh.py`. Failed sources retain their old prices/check times with `status: retained`; initial failure without a capture aborts. Review `web/data/prices.json`. `--fixture-dir` is available for explicit offline experiments only.
 4. Run the checks below, commit source/config/data to `main`, and verify Pages plus live data. Catalogue/coverage changes also follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md).
+
+For the fixed NL archive, run `python3 scripts/nl_archive.py` to download the official workbook and rebuild the compact JSON. The importer checks the workbook’s product, unit, coverage and geographic columns. Review any revised archive edition before changing the validated coverage. The twice-daily workflow refreshes the active price sources.
 
 ## Checks, schedule and operations
 

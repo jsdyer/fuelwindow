@@ -81,6 +81,20 @@ def main():
     assert offline.locator('tbody tr').count()==len(published)
     assert offline.locator('a[href*="pid=1810000101"]').is_visible()
     assert offline.locator('link[rel="canonical"]').get_attribute('href')=='https://coolcode.ca/fuelwindow/city-trip-cost.html'
+    archive=json.loads((ROOT/'web/data/nl-gas-history.json').read_text())
+    historical=city_url.rsplit('/',1)[0]+'/results/newfoundland-labrador-gas-price-history/'
+    city.goto(historical)
+    first=min(archive['editions'])
+    city.locator('#edition').select_option(first)
+    assert first in city.locator('#table-date').inner_text()
+    assert f"{archive['editions'][first][0]:.1f}" in city.locator('#zone-prices tr').first.inner_text()
+    assert 'Unavailable' in city.locator('#zone-prices').inner_text()
+    assert city.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    city.goto(city_url.rsplit('/',1)[0]+'/results/new-brunswick-gas-diesel-prices/')
+    city.get_by_role('link',name='Change the fill size or trip distance').click()
+    city.locator('#prices tr').first.wait_for()
+    assert city.locator('#price').input_value()=='nb-standard-regular-self'
+    assert 'Up to' in city.locator('#fill').inner_text()
     browser.close()
    print('Browser checks passed: subpath, source data, calculations, safe saved plans, reload, JSON export/import, mobile layout, monthly city trip estimates and the no-JavaScript price table')
   finally:server.shutdown()

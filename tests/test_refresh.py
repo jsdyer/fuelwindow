@@ -5,7 +5,7 @@ from refresh import ROOT,ns_html,pei_html,collect,validate
 FIX=Path(__file__).parent/'fixtures'
 class RefreshTests(unittest.TestCase):
  def setUp(self):
-  self.config=json.loads((ROOT/'config/sources.json').read_text());self.bodies={'ns':(FIX/'ns.html').read_bytes(),'pei':(FIX/'pei.html').read_bytes()};self.fetch=lambda url:self.bodies['ns' if 'nserbt' in url else 'pei']
+  self.config=json.loads((ROOT/'config/sources.json').read_text());self.config['sources']=[s for s in self.config['sources'] if s['id'] in {'ns','pei'}];self.bodies={'ns':(FIX/'ns.html').read_bytes(),'pei':(FIX/'pei.html').read_bytes()};self.fetch=lambda url:self.bodies['ns' if 'nserbt' in url else 'pei']
  def test_real_source_excerpts_parse_all_zones_and_units(self):
   ns=ns_html(self.bodies['ns'].decode());pei=pei_html(self.bodies['pei'].decode());validate(ns,12);validate(pei,9)
   self.assertEqual(len({r['zone'] for r in ns}),6);self.assertEqual(ns[0]['min'],156);self.assertEqual(ns[-1]['max'],230.8)

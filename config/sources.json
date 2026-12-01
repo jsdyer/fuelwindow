@@ -17,6 +17,13 @@
       "adapter": "pei_html",
       "url": "https://irac.pe.ca/petrol/current-petroleum-prices/",
       "expected_rows": 9
+    },
+    {
+      "id": "nb",
+      "label": "New Brunswick Energy and Utilities Board",
+      "adapter": "nb_pdf",
+      "url": "https://nbeub.ca/images/documents/petroleum_pricing/currentmaximumpriceenglish.pdf",
+      "expected_rows": 2
     }
   ]
 }
