@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "last_attempt_at": "2026-11-30T20:14:13+00:00",
+  "last_attempt_at": "2026-12-01T09:33:04+00:00",
   "sources": [
     {
       "id": "ns",
       "label": "Nova Scotia Energy Board",
       "url": "https://nserbt.ca/nseb/mandates/gasoline-diesel-pricing/gasoline-diesel-prices-zone-map",
-      "checked_at": "2026-11-30T20:14:13+00:00",
+      "checked_at": "2026-12-01T09:33:04+00:00",
       "status": "ok",
       "sha256": "def5d97fad381ecdaa9bd593cf9dced2b99cd312eb2d8d412ac6fa684a4996fc",
       "prices": [
@@ -136,9 +136,9 @@
       "id": "pei",
       "label": "PEI Island Regulatory and Appeals Commission",
       "url": "https://irac.pe.ca/petrol/current-petroleum-prices/",
-      "checked_at": "2026-11-30T20:14:13+00:00",
+      "checked_at": "2026-12-01T09:33:04+00:00",
       "status": "ok",
-      "sha256": "afffb67efe4fc6efd7410b7f9e6cebc31ae00c7808dd255756a919314eb15e34",
+      "sha256": "6bb14769b8c3de6e9bd228a95079b1a9b429ad0e35e882eaa36ff3021d0c3b0f",
       "prices": [
         {
           "id": "pei-island-regular-self",
@@ -148,9 +148,7 @@
           "service": "self",
           "min": 151.7,
           "max": 152.8,
-          "effective_date": "2026-11-27",
-          "published_change": -3.5,
-          "change_basis": "minimum"
+          "effective_date": "2026-12-01"
         },
         {
           "id": "pei-island-midgrade-self",
@@ -160,7 +158,7 @@
           "service": "self",
           "min": 158.6,
           "max": 159.7,
-          "effective_date": "2026-11-27"
+          "effective_date": "2026-12-01"
         },
         {
           "id": "pei-island-premium-self",
@@ -170,9 +168,7 @@
           "service": "self",
           "min": 165.5,
           "max": 166.6,
-          "effective_date": "2026-11-27",
-          "published_change": -4.5,
-          "change_basis": "minimum"
+          "effective_date": "2026-12-01"
         },
         {
           "id": "pei-island-diesel-self",
@@ -182,9 +178,7 @@
           "service": "self",
           "min": 217.0,
           "max": 218.2,
-          "effective_date": "2026-11-27",
-          "published_change": -9.0,
-          "change_basis": "minimum"
+          "effective_date": "2026-12-01"
         },
         {
           "id": "pei-island-regular-full",
@@ -194,7 +188,7 @@
           "service": "full",
           "min": 151.7,
           "max": 155.7,
-          "effective_date": "2026-11-27"
+          "effective_date": "2026-12-01"
         },
         {
           "id": "pei-island-midgrade-full",
@@ -204,7 +198,7 @@
           "service": "full",
           "min": 158.6,
           "max": 162.6,
-          "effective_date": "2026-11-27"
+          "effective_date": "2026-12-01"
         },
         {
           "id": "pei-island-premium-full",
@@ -214,7 +208,7 @@
           "service": "full",
           "min": 165.5,
           "max": 169.5,
-          "effective_date": "2026-11-27"
+          "effective_date": "2026-12-01"
         },
         {
           "id": "pei-island-diesel-full",
@@ -224,7 +218,7 @@
           "service": "full",
           "min": 217.0,
           "max": 221.0,
-          "effective_date": "2026-11-27"
+          "effective_date": "2026-12-01"
         },
         {
           "id": "pei-island-furnace-delivery",
@@ -234,9 +228,7 @@
           "service": "delivery",
           "min": null,
           "max": 168.6,
-          "effective_date": "2026-11-27",
-          "published_change": -10.0,
-          "change_basis": "maximum"
+          "effective_date": "2026-12-01"
         }
       ]
     }
@@ -703,6 +695,103 @@
           "effective_date": "2026-11-27",
           "published_change": -10.0,
           "change_basis": "maximum"
+        }
+      ]
+    },
+    {
+      "source": "pei",
+      "signature": "29aa21c4c1e48fb90e4a2970124068afffa848c19cc1879666e307a14d6dcfdd",
+      "captured_at": "2026-12-01T09:33:04+00:00",
+      "prices": [
+        {
+          "id": "pei-island-regular-self",
+          "province": "PEI",
+          "zone": "Island-wide",
+          "fuel": "regular",
+          "service": "self",
+          "min": 151.7,
+          "max": 152.8,
+          "effective_date": "2026-12-01"
+        },
+        {
+          "id": "pei-island-midgrade-self",
+          "province": "PEI",
+          "zone": "Island-wide",
+          "fuel": "midgrade",
+          "service": "self",
+          "min": 158.6,
+          "max": 159.7,
+          "effective_date": "2026-12-01"
+        },
+        {
+          "id": "pei-island-premium-self",
+          "province": "PEI",
+          "zone": "Island-wide",
+          "fuel": "premium",
+          "service": "self",
+          "min": 165.5,
+          "max": 166.6,
+          "effective_date": "2026-12-01"
+        },
+        {
+          "id": "pei-island-diesel-self",
+          "province": "PEI",
+          "zone": "Island-wide",
+          "fuel": "diesel",
+          "service": "self",
+          "min": 217.0,
+          "max": 218.2,
+          "effective_date": "2026-12-01"
+        },
+        {
+          "id": "pei-island-regular-full",
+          "province": "PEI",
+          "zone": "Island-wide",
+          "fuel": "regular",
+          "service": "full",
+          "min": 151.7,
+          "max": 155.7,
+          "effective_date": "2026-12-01"
+        },
+        {
+          "id": "pei-island-midgrade-full",
+          "province": "PEI",
+          "zone": "Island-wide",
+          "fuel": "midgrade",
+          "service": "full",
+          "min": 158.6,
+          "max": 162.6,
+          "effective_date": "2026-12-01"
+        },
+        {
+          "id": "pei-island-premium-full",
+          "province": "PEI",
+          "zone": "Island-wide",
+          "fuel": "premium",
+          "service": "full",
+          "min": 165.5,
+          "max": 169.5,
+          "effective_date": "2026-12-01"
+        },
+        {
+          "id": "pei-island-diesel-full",
+          "province": "PEI",
+          "zone": "Island-wide",
+          "fuel": "diesel",
+          "service": "full",
+          "min": 217.0,
+          "max": 221.0,
+          "effective_date": "2026-12-01"
+        },
+        {
+          "id": "pei-island-furnace-delivery",
+          "province": "PEI",
+          "zone": "Island-wide",
+          "fuel": "furnace",
+          "service": "delivery",
+          "min": null,
+          "max": 168.6,
+          "effective_date": "2026-12-01"
         }
       ]
     }
