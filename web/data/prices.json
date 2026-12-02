@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "last_attempt_at": "2026-12-01T21:24:44+00:00",
+  "last_attempt_at": "2026-12-02T04:29:18+00:00",
   "sources": [
     {
       "id": "ns",
       "label": "Nova Scotia Energy Board",
       "url": "https://nserbt.ca/nseb/mandates/gasoline-diesel-pricing/gasoline-diesel-prices-zone-map",
-      "checked_at": "2026-12-01T21:24:44+00:00",
+      "checked_at": "2026-12-02T04:29:18+00:00",
       "status": "ok",
       "sha256": "56a84cedf6578a643331245dc74bbab78c79b12e69ea284d71d7e690dbe53e0f",
       "prices": [
@@ -136,7 +136,7 @@
       "id": "pei",
       "label": "PEI Island Regulatory and Appeals Commission",
       "url": "https://irac.pe.ca/petrol/current-petroleum-prices/",
-      "checked_at": "2026-12-01T21:24:44+00:00",
+      "checked_at": "2026-12-02T04:29:18+00:00",
       "status": "ok",
       "sha256": "6bb14769b8c3de6e9bd228a95079b1a9b429ad0e35e882eaa36ff3021d0c3b0f",
       "prices": [
@@ -236,9 +236,9 @@
       "id": "nb",
       "label": "New Brunswick Energy and Utilities Board",
       "url": "https://nbeub.ca/images/documents/petroleum_pricing/currentmaximumpriceenglish.pdf",
-      "checked_at": "2026-12-01T21:24:44+00:00",
+      "checked_at": "2026-12-02T04:29:18+00:00",
       "status": "ok",
-      "sha256": "ac1177708bc3bd98215762832bfa6d612882044439e02c9f3c53a84ed6ab76bd",
+      "sha256": "4a2c97dc8633510b9309324fa7dcfb0e55c5d64099d52c048b288707c9b94dc1",
       "prices": [
         {
           "id": "nb-standard-regular-self",
@@ -248,7 +248,7 @@
           "service": "self",
           "min": null,
           "max": 156.5,
-          "effective_date": "2026-11-27"
+          "effective_date": "2026-12-02"
         },
         {
           "id": "nb-standard-diesel-self",
@@ -257,8 +257,8 @@
           "fuel": "diesel",
           "service": "self",
           "min": null,
-          "max": 232.8,
-          "effective_date": "2026-11-27"
+          "max": 228.5,
+          "effective_date": "2026-12-02"
         }
       ]
     }
@@ -849,6 +849,33 @@
           "min": null,
           "max": 232.8,
           "effective_date": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "source": "nb",
+      "signature": "62ed21de7e0589a649696de9bcce85496d92baac52ecb1b433127d74207db214",
+      "captured_at": "2026-12-02T04:29:18+00:00",
+      "prices": [
+        {
+          "id": "nb-standard-regular-self",
+          "province": "NB",
+          "zone": "Standard delivery allowance (excludes Grand Manan)",
+          "fuel": "regular",
+          "service": "self",
+          "min": null,
+          "max": 156.5,
+          "effective_date": "2026-12-02"
+        },
+        {
+          "id": "nb-standard-diesel-self",
+          "province": "NB",
+          "zone": "Standard delivery allowance (excludes Grand Manan)",
+          "fuel": "diesel",
+          "service": "self",
+          "min": null,
+          "max": 228.5,
+          "effective_date": "2026-12-02"
         }
       ]
     }
