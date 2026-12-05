@@ -2,6 +2,8 @@
 
 [Open Fuel Window](https://coolcode.ca/fuelwindow/) compares regulated fuel prices in Nova Scotia, Prince Edward Island and New Brunswick, calculates a fill or trip, and saves dated vehicle or heating-oil plans privately in the browser.
 
+The amber price board separates the minimum and maximum in cents per litre. A single “Up to” panel means the publisher gives a cap only. The receipt translates those limits into Canadian dollars for the selected fill and trip. On a phone, each comparison row shows the limits and effective date together. Select **Use** to price that fuel. The pump mark in `web/pump.svg` doubles as the tab icon on the calculator and archive pages.
+
 <!-- coolcode:guide -->
 The Canadian city trip calculator compares the cost of the same fuel volume at two published city prices or estimates a trip at one city’s price. Enter kilometres and L/100 km. The monthly city averages come from Statistics Canada, independently of the regulated prices below.
 

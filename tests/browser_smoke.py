@@ -26,11 +26,14 @@ def main():
     assert page.locator('#prices tr').count()==len(prices)
     page.locator('#price').select_option(regular['id'])
     assert f"{regular['min']:.1f}" in page.locator('#price-range').inner_text()
+    assert page.locator('#price-range small').all_text_contents()==['Minimum','Maximum']
+    assert page.locator('#price-range em').all_text_contents()==['¢/L','¢/L']
+    assert page.locator('link[rel="icon"]').get_attribute('href')=='./pump.svg'
     page.locator('#litres').fill('50');page.locator('#distance').fill('250');page.locator('#consumption').fill('8')
     assert f"${regular['min']*50/100:,.2f}" in page.locator('#fill').inner_text()
     assert f"${regular['min']*20/100:,.2f}" in page.locator('#trip').inner_text()
     page.locator('#price').select_option('pei-island-furnace-delivery')
-    assert 'Up to' in page.locator('#price-range').inner_text()
+    assert page.locator('#price-range small').all_text_contents()==['Up to']
     assert not page.locator('#trip-card').is_visible()
     assert 'maximum' in page.locator('#price-label').inner_text()
     page.locator('#plan-name').fill('<img src=x onerror=alert(1)>')
@@ -49,6 +52,14 @@ def main():
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     page.screenshot(path=str(screenshots/'mobile.png'),full_page=True)
+    page.set_viewport_size({'width':320,'height':720})
+    page.locator('#prices button').first.focus()
+    page.keyboard.press('Enter')
+    assert page.locator('#price').evaluate('e=>e===document.activeElement')
+    assert page.locator('#prices .chosen').count()==1
+    assert page.locator('#prices').evaluate('e=>e.scrollWidth<=e.closest(".table-wrap").clientWidth')
+    assert page.locator('.board').bounding_box()['y']<page.locator('#litres').bounding_box()['y']
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     assert not errors,errors
     # Exercise the direct search landing page in a fresh browser context.
     case_page = browser.new_page(viewport={'width': 390, 'height': 844})

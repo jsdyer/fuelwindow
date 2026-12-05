@@ -16,8 +16,8 @@ def result(directory, tool, slug, title, summary, content):
     (page/'index.html').write_text(f'''<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · CoolCode</title><meta name="description" content="{escape(summary,quote=True)}">
-<link rel="canonical" href="{canonical}"><link rel="stylesheet" href="{up}style.css"></head>
-<body><a class="skip" href="#main">Skip to prices</a><header><a href="/">CoolCode.ca</a><a href="{up}">Fuel Window</a></header>
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#10263f"><link rel="icon" href="{up}pump.svg"><link rel="stylesheet" href="{up}style.css"></head>
+<body><a class="skip" href="#main">Skip to prices</a><header><a class="brand" href="{up}">Fuel Window</a><a href="/">CoolCode.ca</a></header>
 <main id="main"><h1>{escape(title)}</h1><p class="intro">{escape(summary)}</p>{content}</main>
 <footer><a href="{up}results/">Atlantic fuel price records</a> · <a href="{up}city-trip-cost.html">Canadian city trip calculator</a></footer></body></html>''',
                                   encoding='utf-8')
