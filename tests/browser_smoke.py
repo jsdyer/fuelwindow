@@ -45,6 +45,28 @@ def main():
     exported=json.loads(path.read_text());assert exported['plans'][0]['price']['min'] is None
     page.locator('#clear').click();assert page.locator('#saved article').count()==0
     page.locator('#import').set_input_files(str(path));page.locator('#saved article').wait_for()
+    # Heating oil stays out of the trip comparison.
+    assert page.locator('#pick-a option').count()==1
+    page.locator('#price-type').select_option('manual')
+    assert '2 L less and costs $3.00 less' in page.locator('#vehicle-gap').inner_text()
+    page.locator('#price').select_option(regular['id'])
+    for name,rate in [('Compact',6),('Van',8)]:
+     page.locator('#plan-name').fill(name)
+     page.locator('#consumption').fill(str(rate))
+     page.locator('#save').click()
+    page.locator('#pick-a').select_option('0')
+    page.locator('#pick-b').select_option('1')
+    assert page.locator('#rate-a').evaluate('e=>e.readOnly')
+    assert '2 L less and costs $3.00 less' in page.locator('#vehicle-gap').inner_text()
+    page.locator('#vehicle-grade').select_option('diesel')
+    assert page.locator('#vehicle-totals').is_hidden()
+    page.locator('#price-type').select_option('saved')
+    assert regular['effective_date'] in page.locator('#price-note').inner_text()
+    assert page.locator('#vehicle-totals').is_visible()
+    page.locator('#price-type').select_option('city')
+    page.locator('#vehicle-city option').first.wait_for(state='attached')
+    assert 'Statistics Canada' in page.locator('#price-note').inner_text()
+    page.locator('#price-type').select_option('regulated')
     page.locator('#filter').fill('Zone 6');assert page.locator('#prices tr').count()==2
     page.locator('#litres').fill('-1');assert page.locator('#save').is_disabled()
     page.locator('#litres').fill('50')
@@ -61,6 +83,21 @@ def main():
     assert page.locator('.board').bounding_box()['y']<page.locator('#litres').bounding_box()['y']
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     assert not errors,errors
+    # An opt-in link resolves only public IDs. A bad link cannot leave old results on screen.
+    pair_page=browser.new_page(viewport={'width':320,'height':720})
+    pair_page.route('**/carbench/data/index.json',lambda r: r.fulfill(json={'capturedAt':'2026-12-02','years':[{'year':2025}]}))
+    rated=[{'year':2025,'kind':'fuel','fuel':'X','make':'Example','model':name,'id':key,'combined':rate}
+           for name,key,rate in [('First','a'*16,7.4),('Second','b'*16,5.6)]]
+    pair_page.route('**/carbench/data/vehicles-2025.json',lambda r: r.fulfill(json=rated))
+    pair_url=f'http://127.0.0.1:{server.server_port}/fuelwindow/#cars=2025.aaaaaaaaaaaaaaaa,2025.bbbbbbbbbbbbbbbb'
+    pair_page.goto(pair_url)
+    pair_page.locator('#ratings-status').filter(has_text='2026-12-02').wait_for()
+    pair_page.locator('#vehicle-km').fill('250')
+    assert '4.5 L' in pair_page.locator('#vehicle-gap').inner_text()
+    assert pair_page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    pair_page.goto(pair_url.replace('bbbbbbbbbbbbbbbb','cccccccccccccccc'))
+    pair_page.locator('#ratings-status').filter(has_text='Could not verify').wait_for()
+    assert pair_page.locator('#vehicle-totals').is_hidden()
     # Exercise the direct search landing page in a fresh browser context.
     case_page = browser.new_page(viewport={'width': 390, 'height': 844})
     case_page.route('https://**/*', lambda route: route.abort())

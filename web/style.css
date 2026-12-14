@@ -92,7 +92,7 @@ details p,main>section>p { max-width:80ch }
 select#edition { max-width:22rem; margin-bottom:1rem }
 @media(max-width:840px) {
   .planner,.workspace { grid-template-columns:minmax(0,1fr); gap:1rem }
-  .inputs,.readout { display:contents }
+  .planner .inputs,.readout { display:contents }
   .choose,.planner .controls,.save { background:white; padding:1rem; border:1px solid var(--line); border-radius:.45rem }
   .board { grid-row:2 }
   .ticket { grid-row:4; margin:0; width:100% }
@@ -114,4 +114,35 @@ select#edition { max-width:22rem; margin-bottom:1rem }
   header,.board,.results,.board a,.board p,.results small,#price-range span,#price-range small,.results strong { color:black; background:white }
   button,.task-links,.skip { display:none }
   .board,.ticket,tr { break-inside:avoid }
+}
+
+#vehicles { scroll-margin-top:4rem; overflow-wrap:anywhere }
+#vehicles p { margin:.6rem 0 }
+#vehicles .pair > * { min-width:0 }
+#vehicles :is(input,select) { font-size:1rem }
+#vehicles input[readonly] { background:#eef2f5; color:var(--dim) }
+#vehicles small { display:block; margin-top:.45rem }
+#vehicles .vehicle-picks { border-top:1px solid var(--line); margin-block:1rem }
+#vehicles #vehicle-gap { background:var(--navy); color:white; border-left:5px solid var(--amber); padding:1rem; font-size:1.2rem; font-weight:700 }
+#vehicles #vehicle-gap[data-invalid] { background:#fff4d6; color:var(--navy); font-size:1rem }
+#vehicle-totals > div { padding:.75rem; background:#f0f5f8; border-radius:.3rem }
+#vehicle-totals span { display:block; margin-top:.35rem; font-size:1.1rem }
+#ratings-status { border-left:4px solid var(--blue); background:#eef5fa; padding:.6rem .85rem }
+@media(max-width:42rem) {
+  #vehicles .pair { grid-template-columns:minmax(0,1fr); gap:.15rem }
+  #vehicles .vehicle-pick { display:grid; grid-template-columns:minmax(0,1fr) 6.5rem; column-gap:.6rem; align-items:end }
+  #vehicles .vehicle-pick input,#vehicles .vehicle-pick select { grid-row:2; height:3rem }
+  #vehicles .vehicle-pick small { grid-column:1/-1 }
+}
+#vehicle-result { scroll-margin-top:4rem }
+#vehicle-result .pair { grid-template-columns:minmax(0,1fr); gap:.4rem }
+#vehicles .vehicle-picks { margin-bottom:.3rem }
+.vehicle-receipt { align-self:start }
+.vehicle-layout > * { min-width:0 }
+.return-to-gap { display:inline-block; padding:.6rem 0 }
+@media(min-width:58rem) {
+  .vehicle-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:1.8rem }
+  .vehicle-controls { grid-area:1/1 }
+  .vehicle-receipt { grid-area:1/2; position:sticky; top:4rem }
+  .return-to-gap { display:none }
 }

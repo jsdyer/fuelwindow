@@ -1,3 +1,5 @@
+import {startVehicles} from './vehicles.mjs';
+let vehicleComparison;
 import {label,costs,range,money,previousPrice,validatePlan} from './model.mjs';
 const $=id=>document.getElementById(id), key='coolcode:fuelwindow:plans';
 let snapshot,config,rows=[],plans=[];
@@ -42,7 +44,7 @@ function table() {
   $('table-caption').textContent=`${visible.length} of ${rows.length} regulated prices · cents per litre`;
 }
 function persist(){try{localStorage.setItem(key,JSON.stringify({schema:1,tool:'fuelwindow',plans}));return true;}catch{$('status').textContent='Browser storage is unavailable. Export plans to keep a copy.';return false;}}
-function saved(){const out=$('saved');out.replaceChildren();if(!plans.length)out.append(text('p','No saved plans yet.'));plans.forEach((p,i)=>{const a=document.createElement('article');a.append(text('h3',p.name),text('p',label(p.price)),text('p',`Price edition ${p.price.effective_date} · ${p.litres} L · ${p.distance} km · ${p.consumption} L/100 km`));const c=costs(p.price,p.litres,p.distance,p.consumption);a.append(text('strong',`Fill ${range(c.fillMin,c.fillMax)}`));if(p.price.fuel!=='furnace')a.append(text('p',`Trip ${range(c.tripMin,c.tripMax)}`));const del=text('button','Remove');del.className='secondary';del.onclick=()=>{plans.splice(i,1);persist();saved();};a.append(del);out.append(a);});}
+function saved(){vehicleComparison?.setPlans(plans);const out=$('saved');out.replaceChildren();if(!plans.length)out.append(text('p','No saved plans yet.'));plans.forEach((p,i)=>{const a=document.createElement('article');a.append(text('h3',p.name),text('p',label(p.price)),text('p',`Price edition ${p.price.effective_date} · ${p.litres} L · ${p.distance} km · ${p.consumption} L/100 km`));const c=costs(p.price,p.litres,p.distance,p.consumption);a.append(text('strong',`Fill ${range(c.fillMin,c.fillMax)}`));if(p.price.fuel!=='furnace')a.append(text('p',`Trip ${range(c.tripMin,c.tripMax)}`));const del=text('button','Remove');del.className='secondary';del.onclick=()=>{plans.splice(i,1);persist();saved();};a.append(del);out.append(a);});}
 $('save').onclick=()=>{try{if(plans.length>=config.max_saved)throw new Error(`Export or remove a plan first; this browser limit is ${config.max_saved}.`);const r=current(),v=values();costs(r,v.litres,v.distance,v.consumption);const s=snapshot.sources.find(s=>s.prices.some(p=>p.id===r.id));plans.push({name:$('plan-name').value.trim()||'Fuel plan',price:r,...Object.fromEntries(Object.entries(v).map(([k,v])=>[k,Number(v)])),checked_at:s.checked_at,saved_at:new Date().toISOString()});const ok=persist();saved();if(ok)$('status').textContent='Plan saved on this device.';}catch(e){$('status').textContent=e.message;}};
 $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:1,tool:'fuelwindow',plans},null,2)],{type:'application/json'}));a.download='fuelwindow-plans.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 $('choose-import').onclick=()=>$('import').click();
@@ -55,3 +57,9 @@ if (peiFill && !rows.some(r=>r.id===firstPrice)) throw new Error('PEI regular se
 $('price').value=rows.some(r=>r.id===firstPrice)?firstPrice:rows[0].id;
 for(const id of ['litres','distance','consumption'])$(id).value=config[id];
 if (peiFill) $('litres').value=45;try{const raw=localStorage.getItem(key);if(raw)plans=validatePlan(JSON.parse(raw));}catch{$('status').textContent='Saved plans could not be read. Current prices are still available.';}render();table();saved();$('status').textContent=`${rows.length} published prices · ${snapshot.sources.length} official sources · calculations stay on this device.`;}catch(e){$('status').textContent=e.message+' Use the official source links below.';$('save').disabled=true;}
+
+if (current()) {
+  vehicleComparison = startVehicles(snapshot, plans, current(), config);
+} else {
+  $('vehicles').hidden = true;
+}

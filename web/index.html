@@ -4,7 +4,7 @@
 <h1>Atlantic Canada Regulated Fuel Prices</h1>
 <p class="intro">Choose a published price in Nova Scotia, PEI or New Brunswick to estimate a fill or a trip.</p>
 <p class="hint" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
-<p class="task-links" data-task-links><a href="#compare">All prices</a><a href="./city-trip-cost.html">City trip costs</a><a href="./pei-fill-up.html">PEI fill-ups</a><a href="./results/">Price records</a></p>
+<p class="task-links" data-task-links><a href="#vehicles">Compare two vehicles</a><a href="#compare">All prices</a><a href="./city-trip-cost.html">City trip costs</a><a href="./pei-fill-up.html">PEI fill-ups</a><a href="./results/">Price records</a></p>
 <section class="planner" aria-label="Fuel cost calculator">
 <div class="inputs">
 <div class="choose">
@@ -30,6 +30,59 @@
 </div>
 <div class="notes"><p id="change" class="note"></p>
 <p class="hint">Regulated limits include applicable taxes. Station prices can vary within the limits. Delivery and service charges may differ.</p></div>
+</div>
+</section>
+<section id="vehicles" class="inputs" aria-labelledby="vehicles-title">
+<h2 id="vehicles-title">Compare two vehicles on one trip</h2>
+<p>Enter fuel use, choose saved plans or <a href="../carbench/">pick a pair in Car Bench</a>.</p>
+<div class="vehicle-layout">
+<div class="vehicle-receipt">
+<div id="vehicle-result" aria-live="polite" aria-atomic="true">
+<p id="vehicle-gap"></p>
+<div class="pair" id="vehicle-totals">
+<div><strong id="name-a"></strong><span id="total-a"></span></div>
+<div><strong id="name-b"></strong><span id="total-b"></span></div>
+</div>
+</div>
+<p class="hint" id="price-note"></p>
+<p class="hint" id="ratings-status" role="status" hidden></p>
+</div>
+<div class="vehicle-controls">
+<div class="pair">
+<div><label for="vehicle-km">Trip distance · km</label><input type="number" min="0" max="100000" step="any" id="vehicle-km" value="100"></div>
+<div><label for="price-type">Price for both vehicles</label>
+<select id="price-type"><option value="regulated">Regulated limits</option><option value="manual">Enter a price</option><option value="city">Monthly city average</option><option id="saved-source" value="saved" disabled>Price from a saved plan</option></select></div>
+</div>
+<div id="regulated-fields" class="pair">
+<div><label for="vehicle-region">Region and fuel</label><select id="vehicle-region"></select></div>
+<div><label for="vehicle-date">Effective date</label><select id="vehicle-date"></select></div>
+</div>
+<div id="manual-fields" class="pair" hidden>
+<div><label for="vehicle-grade">Fuel grade</label><select id="vehicle-grade"></select></div>
+<div><label for="vehicle-price">Your price · CAD per litre</label><input type="number" min="0.001" max="20" step="any" id="vehicle-price" value="1.50"></div>
+</div>
+<div id="city-fields" class="pair" hidden>
+<div><label for="vehicle-city">City · regular self-serve</label><select id="vehicle-city"></select></div>
+<div><label for="vehicle-month">Price month</label><select id="vehicle-month"></select></div>
+</div>
+<div id="saved-fields" hidden><label for="saved-price">Saved price edition</label><select id="saved-price"></select></div>
+
+<div class="pair vehicle-picks">
+<div class="vehicle-pick">
+<label for="pick-a">Vehicle A</label><select id="pick-a"></select>
+<label for="rate-a">Fuel use · L/100 km</label>
+<input type="number" id="rate-a" min="0.1" max="200" step="any" value="6">
+<small id="grade-a"></small>
+</div>
+<div class="vehicle-pick">
+<label for="pick-b">Vehicle B</label><select id="pick-b"></select>
+<label for="rate-b">Fuel use · L/100 km</label>
+<input type="number" id="rate-b" min="0.1" max="200" step="any" value="8">
+<small id="grade-b"></small>
+</div>
+</div>
+<a class="return-to-gap" href="#vehicle-result">See trip costs ↑</a>
+</div>
 </div>
 </section>
 <section id="compare"><div class="section-top"><div><p class="eyebrow">Provincial schedules</p>
