@@ -14,6 +14,8 @@ In **Compare two vehicles**, enter both rates in L/100 km or select saved vehicl
 
 [Canadian city trip fuel cost](https://coolcode.ca/fuelwindow/city-trip-cost.html) uses up to 24 published months of regular, self-serve unleaded gasoline observations from [Statistics Canada table 18-10-0001-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101). It excludes the Canada aggregate and preserves the combined reporting areas as published. Select a month, enter the entire trip distance and use one or two city prices. Each price applies to all litres of the trip in its own scenario. The calculator uses scenario prices and an entered distance; it does not look up routes or station prices.
 
+The city refresh checks the full monthly sequence and keeps each StatCan vector tied to one city across downloads. Lost series, ambiguous labels and shorter histories retain the previous snapshot and its original check date. Explicitly suppressed values remain unavailable.
+
 ## Atlantic price records
 
 [New Brunswick regular gasoline and diesel price caps](https://coolcode.ca/fuelwindow/results/new-brunswick-gas-diesel-prices/) shows the effective date, two self-serve maximum total prices including HST and the cost of a 50-litre fill. The board’s standard delivery allowance applies to those figures. Grand Manan has a different delivery allowance. Follow the linked dated schedule for its terms. [New Brunswick Energy and Utilities Board](https://nbeub.ca/petroleum)
@@ -24,6 +26,7 @@ In **Compare two vehicles**, enter both rates in L/100 km or select saved vehicl
 
 - [Nova Scotia Energy Board prices and zone map](https://nserbt.ca/nseb/mandates/gasoline-diesel-pricing/gasoline-diesel-prices-zone-map): six zones, regular and ultra-low sulphur diesel, self-serve minimum/maximum cents per litre. [Official historical orders](https://nserbt.ca/nseb/mandates/gasoline-diesel-pricing/historical-prices) cover earlier periods.
 - [PEI IRAC current petroleum prices](https://irac.pe.ca/petrol/current-petroleum-prices/): pump prices include taxes; furnace oil uses **Maximum Price (After Tax)**. Gasoline, diesel and furnace-oil adjustments normally take effect Tuesday and Friday at 00:01. Propane has a different schedule/tax basis and is excluded.
+- PEI pump prices are accepted only with the reviewed fuel grade and minimum/maximum column order. Each regulated price is checked against its own previous effective date so a newer oil date cannot mask an older pump price.
 - Source `effective_date` is the date on the publisher's table. `checked_at` advances only after successful HTTP retrieval and complete validation. `last_attempt_at` records failed attempts separately. Money is CAD.
 - IRAC arrow changes describe self-serve **minimums** or the furnace-oil **maximum**, labelled in the UI. Other price changes compare maximums between distinct editions actually collected. No historical change is inferred before an earlier capture exists.
 - Maximum-only furnace oil has `min: null`, not zero. Station, delivery and service charges can differ. Trip fuel is `km × L/100 km / 100`; costs multiply litres by cents per litre / 100.

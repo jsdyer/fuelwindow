@@ -29,6 +29,8 @@ def download():
 def city_months(rows, minimum_cities=12):
     observations = {}
     for row in rows:
+        if None in row or None in row.values():
+            raise ValueError("Malformed Statistics Canada row")
         if row["Type of fuel"] != FUEL or row["GEO"] == "Canada":
             continue
         month, vector, city = row["REF_DATE"], row["VECTOR"], row["GEO"]
@@ -48,16 +50,24 @@ def city_months(rows, minimum_cities=12):
     months = sorted(observations)[-24:]
     if not months or sum(v is not None for c, v in observations[months[-1]].values()) < minimum_cities:
         raise ValueError("Latest monthly city edition is incomplete")
+    # Suppressed prices still have a row. A missing month or a lost series
+    # would otherwise look like an ordinary unpublished price.
+    for earlier, later in zip(months, months[1:]):
+        year, number = map(int, earlier.split("-"))
+        expected = f"{year + 1}-01" if number == 12 else f"{year}-{number + 1:02d}"
+        if later != expected:
+            raise ValueError(f"Missing gasoline observation month {expected}")
+        if observations[earlier].keys() - observations[later].keys():
+            raise ValueError(f"City series missing from {later}")
     cities = {}
+    by_name = {}
     for month in months:
         for vector, (city, value) in observations[month].items():
             record = cities.setdefault(vector, {"id": vector, "city": city, "prices": {}})
-            record["city"] = city
+            if record["city"] != city or by_name.setdefault(city, vector) != vector:
+                raise ValueError(f"Ambiguous city or vector for {city} ({vector})")
             if value is not None:
                 record["prices"][month] = value
-    # The full-table ZIP includes every listed vector even when its value is suppressed.
-    if len(months) > 1 and observations[months[-2]].keys() - observations[months[-1]].keys():
-        raise ValueError("Latest edition lost a city series; review the publisher's coverage")
     months = [month for month in months if any(value is not None for _, value in observations[month].values())]
     return {"source": TABLE, "fuel": FUEL, "unit": "cents per litre", "edition": months[-1],
             "months": months, "cities": sorted(cities.values(), key=lambda r: r["city"]),
@@ -72,9 +82,16 @@ def refresh(previous, fetch=download, now=None):
             if table.file_size > 35_000_000:
                 raise ValueError("Statistics Canada table exceeds extraction limit")
             with archive.open(table) as raw:
-                snapshot = city_months(csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline="")))
-        if previous and snapshot["edition"] < previous["edition"]:
-            raise ValueError("Statistics Canada edition moved backwards")
+                rows = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline=""))
+                if not rows.fieldnames or len(set(rows.fieldnames)) != len(rows.fieldnames):
+                    raise ValueError("Missing or duplicate Statistics Canada column")
+                snapshot = city_months(rows)
+        if previous:
+            if snapshot["edition"] < previous["edition"] or len(snapshot["months"]) < len(previous.get("months", [])):
+                raise ValueError("Statistics Canada edition moved backwards or lost history")
+            incoming = {row["id"]: row["city"] for row in snapshot["cities"]}
+            if any(incoming.get(row["id"]) != row["city"] for row in previous["cities"]):
+                raise ValueError("Existing city series changed or disappeared")
         return {**snapshot, "status": "ok", "checked_at": now}
     except (OSError, ValueError, KeyError, csv.Error, EOFError, BadZipFile) as exc:
         if previous is None:

@@ -11,6 +11,26 @@ class RefreshTests(unittest.TestCase):
   self.assertEqual(len({r['zone'] for r in ns}),6);self.assertEqual(ns[0]['min'],156);self.assertEqual(ns[-1]['max'],230.8)
   oil=next(r for r in pei if r['fuel']=='furnace');self.assertEqual(oil['max'],179.1);self.assertIsNone(oil['min']);self.assertEqual(oil['effective_date'],'2026-11-24')
   regular=next(r for r in pei if r['fuel']=='regular' and r['service']=='self');self.assertEqual(regular['published_change'],-3.5);self.assertEqual(regular['change_basis'],'minimum')
+ def test_changed_pump_headings_or_extra_price_fail_closed(self):
+  body = self.bodies['pei'].decode()
+  for changed in [body.replace('REGULAR','TEMP').replace('PREMIUM','REGULAR').replace('TEMP','PREMIUM'),
+                  body.replace('MIN</td>', 'MAX</td>'),
+                  body.replace('PUMP PRICE (SS)', 'PUMP PRICE (SS) 155.7')]:
+   with self.assertRaises(ValueError):
+    pei_html(changed)
+ def test_pump_rollback_is_not_hidden_by_unchanged_oil_date(self):
+  body=self.bodies['pei']
+  def priced(day):
+   return body.replace('All Brands – November 24'.encode(), f'All Brands – November {day}'.encode())
+  self.bodies['pei']=priced(27)
+  old,_=collect(self.config,fetch=self.fetch,now='2026-11-27')
+  self.assertEqual({r['effective_date'] for r in old['sources'][1]['prices']},{'2026-11-27','2026-11-24'})
+  self.bodies['pei']=priced(26)
+  new,failed=collect(self.config,old,self.fetch,now='2026-11-28')
+  self.assertEqual(failed,['pei'])
+  self.assertEqual(new['sources'][1]['prices'],old['sources'][1]['prices'])
+  self.assertEqual(new['sources'][1]['checked_at'],'2026-11-27')
+  self.assertEqual(new['history'],old['history'])
  def test_partial_failure_preserves_prices_and_check_time(self):
   old,_=collect(self.config,fetch=self.fetch,now='2026-11-24T12:00:00+00:00')
   self.bodies['pei']=b'<h1>Temporarily unavailable</h1>'

@@ -46,9 +46,17 @@ def pei_html(html):
     text=words(html)
     d=re.search(r'Retail Dealer Pump Prices\s*[–-]\s*All Brands\s*[–-]\s*([A-Z][a-z]+ \d{1,2}, \d{4})',text)
     if not d: raise ValueError('Missing PEI pump price date')
+    # The numeric cells are positional. Check the actual grade and range
+    # headings before assigning any of them to a fuel.
+    pump=text[d.end():].split('Furnace Oil', 1)[0]
+    if 'REGULAR Gasoline MID-GRADE Gasoline PREMIUM Gasoline DIESEL' not in pump:
+        raise ValueError('Unexpected PEI fuel column order')
     rows=[]
     for kind,service in [('SS','self'),('FS','full')]:
-        match=re.search(r'PUMP PRICE \('+kind+r'\)\s*((?:\d+\.\d+\s*){8})',text)
+        heading=f'{service.upper()}-SERVE ({kind})' + ' MIN MAX'*4
+        if heading not in pump:
+            raise ValueError('Unexpected PEI pump price range order')
+        match=re.search(r'PUMP PRICE \('+kind+r'\)\s*((?:\d+\.\d+\s+){7}\d+\.\d+)(?![\d.]|\s+\d)',pump.split(heading,1)[1])
         if not match: raise ValueError('Missing PEI '+service+' table')
         values=[amount(x) for x in match[1].split()]
         for i,fuel in enumerate(['regular','midgrade','premium','diesel']):
@@ -124,8 +132,12 @@ def collect(config,previous=None,fetch=None,now=None):
     for source in config['sources']:
         try:
             body=fetch(source['url']); rows=ADAPTERS[source['adapter']](body);validate(rows,source['expected_rows'])
-            old=prior.get(source['id']); editions={r['effective_date'] for r in rows}
-            if old and min(editions)<min(r['effective_date'] for r in old['prices']): raise ValueError('Source edition moved backwards')
+            old=prior.get(source['id'])
+            if old:
+                # Pump and furnace oil schedules can have different dates.
+                dates={r['id']:r['effective_date'] for r in rows}
+                if any(dates.get(r['id'], '') < r['effective_date'] for r in old['prices']):
+                    raise ValueError('Price series disappeared or moved backwards')
             entry={'id':source['id'],'label':source['label'],'url':source['url'],'checked_at':now,'status':'ok','sha256':hashlib.sha256(body).hexdigest(),'prices':rows}
             signature=hashlib.sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest()
             if not any(h['source']==source['id'] and h['signature']==signature for h in history):
