@@ -22,6 +22,9 @@ ORIGIN = "https://api.nsw.gov.au/Product/Index/22"
 CREDIT = "NSW Fair Trading, FuelCheck. Filtered and reformatted by CoolCode."
 LICENCE = "https://creativecommons.org/licenses/by-sa/4.0/"
 UTC = timezone.utc
+# Per-litre codes in the NSW FuelCheck price-history catalogue. A future
+# product must have its unit checked before it can enter a fill calculation.
+LIQUID = frozenset(("U91", "P98", "PDL", "E10", "P95", "DL", "LPG", "E85", "B20"))
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -63,7 +66,9 @@ def stamp(dt):
 
 def update_time(value, now):
     # The API does not include an offset. Preserve the wall time as printed.
-    for form in ("%d/%m/%Y %H:%M:%S", "%d/%m/%Y %I:%M:%S %p"):
+    for form in ("%d/%m/%Y %H:%M:%S", "%d/%m/%Y %I:%M:%S %p",
+                 "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S",
+                 "%d/%m/%Y %H:%M", "%d/%m/%Y %I:%M %p"):
         try:
             dt = datetime.strptime(value.strip(), form)
         except ValueError:
@@ -96,17 +101,28 @@ def normalize(doc, now, previous=None, minimum=(1500, 4000)):
         stations[code] = item
 
     for row in doc["prices"]:
+        field = "stationcode"
         try:
             code = station_code(row["stationcode"])
+            field = "grade"
             fuel = checked_text(row["fueltype"], 12)
-            if not re.fullmatch("[A-Z0-9]+", fuel):
-                raise ValueError
+            if fuel not in LIQUID:
+                errors["otherProducts"] += 1
+                continue
+            field = "amount"
+            if row["price"] is None:
+                errors["unpriced"] += 1
+                continue
             cents = Decimal(str(row["price"]))
+            if cents in (0, -1):
+                errors["unpriced"] += 1
+                continue
             if not cents.is_finite() or not 0 < cents <= 1000 or cents != cents.quantize(Decimal("0.1")):
                 raise ValueError
+            field = "updated"
             updated = update_time(row["lastupdated"], now)
         except (InvalidOperation, TypeError, AttributeError, ValueError, KeyError):
-            errors["price"] += 1
+            errors[field] += 1
             continue
         if code not in stations:
             errors["unmatched"] += 1
@@ -121,7 +137,10 @@ def normalize(doc, now, previous=None, minimum=(1500, 4000)):
     errors["withoutPrice"] = len(stations) - len(accepted)
     if errors["station"] * 100 > len(doc["stations"]):
         raise InvalidEdition("station fields")
-    if (errors["price"] + errors["unmatched"]) * 100 > len(doc["prices"]):
+    # Publish aggregate counts only, including diagnosed rejections.
+    print("NSW count audit", len(doc["stations"]), len(doc["prices"]), dict(errors))
+    bad = sum(errors[key] for key in ("stationcode", "grade", "amount", "updated", "unmatched"))
+    if bad * 100 > len(doc["prices"]) or errors["unpriced"] * 5 > len(doc["prices"]):
         raise InvalidEdition("price fields or join")
     if len(accepted) < minimum[0] or len(index) < minimum[1]:
         raise InvalidEdition("too few valid records")

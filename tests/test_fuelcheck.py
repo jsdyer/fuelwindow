@@ -39,12 +39,23 @@ class ValidationTests(unittest.TestCase):
         self.assertNotIn("omitted", json.dumps(row))
         self.assertEqual({s["code"] for s in row["stations"]}, {"0", "1", "2", "3"})
 
+    def test_skip_unavailable_or_unverified_products(self):
+        doc = snapshot(10)
+        doc['prices'][0].update(price=None)
+        doc['prices'][1].update(fueltype="UNKNOWN")
+        doc['prices'][2].update(price=0)
+        out = self.normalize(doc)
+        self.assertEqual(out["excluded"]["otherProducts"], 1)
+        self.assertEqual(out["excluded"]["unpriced"], 2)
+        self.assertEqual(out["priceCount"], 27)
+        self.assertEqual(out["stationCount"], 9)
+
     def test_bad_edition(self):
         for edit in [lambda d: d["stations"].append(d["stations"][0]),
                      lambda d: d["prices"].append(d["prices"][0]),
                      lambda d: d["prices"][0].update(stationcode="999"),
                      lambda d: d["prices"][0].update(price="NaN"),
-                     lambda d: d["prices"][0].update(price=0),
+                     lambda d: d["prices"][0].update(price=-50),
                      lambda d: d["prices"][0].update(lastupdated="01/02/2099 09:10:22"),
                      lambda d: d["stations"][0].update(code="??")]:
             d = snapshot()
@@ -63,7 +74,7 @@ class ValidationTests(unittest.TestCase):
         out = self.normalize(doc)
         self.assertEqual(out["priceCount"], 298)
         self.assertEqual(out["excluded"]["unmatched"], 1)
-        self.assertEqual(out["excluded"]["price"], 1)
+        self.assertEqual(out["excluded"]["unpriced"], 1)
         with self.assertRaises(f.InvalidEdition):
             f.normalize(snapshot(50), NOW + timedelta(minutes=1), out, (1, 1))
         with self.assertRaises(f.InvalidEdition):
