@@ -70,6 +70,8 @@ The official schedule can change between checks. <a href="{escape(nb['url'],quot
 <p>Source checked {escape(archive['checked_at'])}. Newfoundland and Labrador Department of Natural Resources, Energy Economics Division, with prices set by the Board of Commissioners of Public Utilities.
 <a href="{escape(archive['landing'],quote=True)}">Provincial data catalogue and open licence</a> · <a href="{escape(archive['source'],quote=True)}">Original regular self-serve workbook</a> · <a href="../../data/nl-gas-history.json">Download the zone histories as JSON</a>.</p></section>
 <script type="module" src="../../nl-history.mjs"></script>'''))
+    if (stage / 'nsw/index.html').is_file():
+        urls.append('https://coolcode.ca' + tool['url'] + 'nsw/')
     root = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in urls:
         ET.SubElement(ET.SubElement(root, 'url'),'loc').text = url

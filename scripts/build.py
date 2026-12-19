@@ -58,15 +58,15 @@ def version_assets(stage):
 
     def local_reference(match):
         quote, relative = match.group(1), match.group(2)
-        target = stage / relative.removeprefix("./")
-        if target.is_file() and target.suffix in {".mjs", ".css", ".json"}:
+        target = path.parent / relative
+        if target.resolve().is_relative_to(stage) and target.is_file() and target.suffix in {".mjs", ".css", ".json"}:
             return f"{quote}{relative}?v={version}{quote}"
         return match.group(0)
 
     # Version imports and config fetches together, so an updated app never imports
     # a still-fresh cached module from the previous release.
-    references = re.compile(r"([\"'])(\./[^\"'?]+)\1")
-    for path in [*stage.glob("*.html"), *stage.glob("*.mjs")]:
+    references = re.compile(r"([\"'])(\.\.?/[^\"'?]+)\1")
+    for path in [*stage.rglob("*.html"), *stage.rglob("*.mjs")]:
         path.write_text(references.sub(local_reference, path.read_text(encoding="utf-8")), encoding="utf-8")
     return version
 
@@ -136,6 +136,10 @@ def build(root=ROOT):
         index.write_text(page, encoding="utf-8")
         write_city_page(stage, tool, {k: v if on_coolcode else "" for k, v in reporting.items()})
         write_results(stage, tool)
+        nsw = stage / "nsw/index.html"
+        if on_coolcode and nsw.is_file():
+            nsw.write_text(nsw.read_text(encoding="utf-8").replace("</head>",
+                        reporting["{{VISIT_COUNTER}}"] + "</head>"), encoding="utf-8")
         version_assets(stage)
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)

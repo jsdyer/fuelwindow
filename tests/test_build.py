@@ -63,6 +63,20 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
+    def test_nsw_assets_share_a_version_and_have_an_indexed_entry(self):
+        build(self.root)
+        dist = self.root / 'dist'
+        page = (dist/'nsw/index.html').read_text()
+        self.assertIn('href="./nsw/"', (dist/'index.html').read_text())
+        self.assertIn('https://coolcode.ca/fuelwindow/nsw/', (dist/'sitemap.xml').read_text())
+        token = page.split('./app.mjs?v=')[1].split('"')[0]
+        self.assertEqual(len(token),16)
+        module = (dist/'nsw/app.mjs').read_text()
+        for path in ['./model.mjs', '../data/nsw.json', '../api-health.json']:
+            self.assertIn(path + '?v=' + token, module)
+        self.assertIn('./style.css?v='+token, page)
+        self.assertNotIn('api.onegov.nsw.gov.au', module)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

@@ -1,7 +1,7 @@
 {
   "id": "fuelwindow",
   "title": "Fuel Window",
-  "description": "Compare regulated pump prices in Nova Scotia, PEI and New Brunswick, explore Newfoundland and Labrador’s historical gas prices, or estimate a trip from Canadian city averages.",
+  "description": "Compare Atlantic Canadian fuel prices, check Canadian city trip costs and Newfoundland and Labrador history, or price a fill at two New South Wales stations.",
   "category": "money",
   "tags": [
     "fuel",
@@ -13,7 +13,13 @@
     "Statistics Canada",
     "gasoline prices",
     "New Brunswick",
-    "Newfoundland and Labrador"
+    "Newfoundland and Labrador",
+    "New South Wales",
+    "Australia",
+    "FuelCheck",
+    "NSW",
+    "petrol",
+    "diesel"
   ],
   "icon": "wallet",
   "url": "/fuelwindow/",
@@ -22,7 +28,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada city averages and three provincial regulators’ latest fuel limits are checked twice daily. Newfoundland and Labrador’s separate historical series covers 2001–2019.",
-    "cadence": "Twice daily"
+    "detail": "Canadian city averages and three provincial regulators are checked twice daily. NSW FuelCheck prices are checked daily. Newfoundland and Labrador history spans 2001–2019.",
+    "cadence": "Canadian prices twice daily, NSW daily"
   }
 }

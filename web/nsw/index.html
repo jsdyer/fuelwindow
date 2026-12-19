@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare NSW fuel prices by station and fill cost · Fuel Window</title>
+<meta name="description" content="Search NSW service stations by suburb or postcode. Compare two FuelCheck prices, estimate the cost of a fill in Australian dollars and see when a detour pays off.">
+<meta name="theme-color" content="#10263f">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://coolcode.ca/fuelwindow/nsw/">
+<link rel="icon" href="../pump.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body data-tool-id="fuelwindow">
+<a class="skip" href="#main">Skip to comparison</a>
+<header>
+  <a class="brand" href="../">Fuel Window</a>
+  <nav aria-label="More tools"><a href="../">Canadian prices</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav>
+</header>
+<main id="main">
+  <div class="mast">
+    <div>
+      <p class="kicker">New South Wales · Australia</p>
+      <h1>NSW fuel prices by station</h1>
+      <p class="intro">Compare the cost of a fill and see how far the saving could take you.</p>
+    </div>
+    <div class="stamp"><b id="coverage">FuelCheck snapshot</b><span id="checked" role="status">Reading saved prices…</span></div>
+  </div>
+  <noscript>Enable JavaScript to compare saved station prices, or use the official <a href="https://www.fuelcheck.nsw.gov.au/">FuelCheck site</a>.</noscript>
+  <p id="warning" role="alert" hidden></p>
+  <div id="workspace" hidden>
+    <section class="filters" aria-label="Find fuel prices">
+      <div>
+        <label for="q">Station, address or postcode</label>
+        <input id="q" type="search" placeholder="e.g. Parramatta or 2150" autocomplete="off" aria-describedby="help">
+      </div>
+      <div><label for="fuel">Fuel type</label><select id="fuel"></select></div>
+      <div><label for="litres">Litres to fill</label><input id="litres" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal"></div>
+      <div class="filterline">
+        <span class="helper" id="help">Try two postcodes together, such as 2150, 2151.</span>
+        <button id="all" type="button">Show all NSW</button>
+        <a id="jump" href="#directory"><span id="matches"></span> ↓</a>
+      </div>
+      <p class="helper" id="fuel-note" hidden></p>
+      <p class="error" id="amount-error" role="alert" hidden></p>
+    </section>
+    <p id="empty" role="status" hidden>No stations matched this fuel and search. Try another fuel, shorten the search or choose Show all NSW.</p>
+    <section id="comparison" aria-label="Compare two stations">
+      <div class="board">
+        <div class="board-title"><h2>At the pump</h2><small>Australian cents per litre</small></div>
+        <div id="stations"></div>
+        <p class="board-note">Starts with the lowest price and the next different price when available. Select any two matching stations.</p>
+      </div>
+      <div class="ticket">
+        <h2 id="fill-label">Fill comparison</h2>
+        <div class="saving" aria-live="polite" aria-atomic="true"><span id="saving-label"></span><strong id="gap"></strong></div>
+        <div class="detour">
+          <label for="consumption">Fuel use · L/100 km</label>
+          <input id="consumption" type="number" min="0.01" max="200" step="0.01" inputmode="decimal">
+          <p class="error" id="consumption-error" role="alert" hidden></p>
+          <p id="break-even"></p>
+        </div>
+        <p class="helper">Extra distance covers the whole detour, including the return. This estimate uses the cheaper price and excludes tolls, time and wear.</p>
+      </div>
+    </section>
+    <section id="directory" aria-labelledby="directory-title">
+      <div class="directory-head"><h2 id="directory-title">Matching stations</h2><span id="range" role="status"></span></div>
+      <p class="helper">Lowest price first. Pick A or B to compare. Each station has its own price update time.</p>
+      <p class="helper">Prices may have changed. Check <a href="https://www.fuelcheck.nsw.gov.au/">FuelCheck</a> before driving.</p>
+      <ol id="results"></ol>
+      <div class="pages"><button id="previous" type="button">← Previous</button><button id="next" type="button">Next →</button><a href="#q">Back to search ↑</a></div>
+    </section>
+  </div>
+  <section class="sources" aria-labelledby="source-heading">
+    <h2 id="source-heading">How to read these prices</h2>
+    <p>Fuel Window checks a daily snapshot of <a href="https://api.nsw.gov.au/Product/Index/22">NSW FuelCheck</a>. A station’s price update time can predate the snapshot. The source does not specify a time zone for those individual updates. Station listings do not guarantee availability.</p>
+    <p id="inclusion"></p>
+    <p>Each fill estimate uses the listed cents per litre multiplied by the litres you enter, rounded to the nearest Australian cent. A$ means Australian dollars. Confirm the fuel grade is right for your vehicle.</p>
+    <p>Searches and calculations stay in this browser. The page does not request your location. Opening a link that already contains a search sends those link parameters to the site.</p>
+    <p>Source · NSW Fair Trading, <a href="https://data.nsw.gov.au/data/dataset/fuel-check">FuelCheck</a>. Filtered and reformatted by CoolCode. Adapted data under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </section>
+</main>
+<footer>By Jeffrey Dyer <a href="https://github.com/jsdyer/fuelwindow">Source &amp; instructions</a><a href="https://coolcode.ca/report/?tool=fuelwindow">Report an issue</a></footer>
+</body>
+</html>

@@ -7,6 +7,44 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
+def check_nsw(browser,base):
+ from decimal import Decimal, ROUND_HALF_UP
+ doc=json.loads((ROOT/'web/data/nsw.json').read_text())
+ regular={station['code']:Decimal(str(price['cents'])) for station in doc['stations']
+          for price in station['prices'] if price['fuel']=='U91'}
+ assert len(regular)>=2
+ errors=[]
+ for width in (320,1280):
+  page=browser.new_page(viewport={'width':width,'height':950})
+  page.on('pageerror',lambda e:errors.append(str(e)))
+  page.goto(base+'nsw/?q=2150&fuel=U91')
+  page.locator('#station-a').wait_for()
+  assert page.locator('#q').input_value()=='2150'
+  assert page.locator('#fuel').input_value()=='U91'
+  assert 'UTC' in page.locator('#checked').inner_text()
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  page.locator('#all').click()
+  assert page.locator('#station-a option').count()==len(regular)
+  a,b=[page.locator('#station-'+side).input_value() for side in ('a','b')]
+  assert a!=b and regular[a]==min(regular.values())
+  for litres in ['45','50','33.75']:
+   page.locator('#litres').fill(litres)
+   totals=[(regular[s]*Decimal(litres)/100).quantize(Decimal('.01'),rounding=ROUND_HALF_UP) for s in (a,b)]
+   for side,total in zip(('a','b'),totals):
+    assert page.locator('#fill-'+side).inner_text()==f'A${total:,.2f}'
+   assert page.locator('#gap').inner_text()==f'A${abs(totals[1]-totals[0]):,.2f}'
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  page.locator('#q').fill('NOT-A-PLACE-QZQZ')
+  assert page.locator('#empty').is_visible() and not page.locator('#comparison').is_visible()
+  page.route('**/api-health.json*',lambda route:route.fulfill(json=[
+   {'key':k,'status':'rejected'} for k in ['NSW_FUEL_API_KEY','NSW_FUEL_API_SECRET']]))
+  page.reload()
+  page.locator('#warning').wait_for()
+  assert 'last verified edition' in page.locator('#warning').inner_text()
+  assert page.locator('#station-a').is_visible()
+  page.close()
+ assert not errors,errors
+
 def main():
  snapshot=json.loads((ROOT/'web/data/prices.json').read_text());prices=[r for source in snapshot['sources'] for r in source['prices']];regular=next(r for r in prices if r['id']=='ns-zone1-regular-self')
  screenshots=ROOT/'browser-checks';screenshots.mkdir(exist_ok=True)
@@ -143,6 +181,7 @@ def main():
     city.locator('#prices tr').first.wait_for()
     assert city.locator('#price').input_value()=='nb-standard-regular-self'
     assert 'Up to' in city.locator('#fill').inner_text()
+    check_nsw(browser, f'http://127.0.0.1:{server.server_port}/fuelwindow/')
     browser.close()
    print('Browser checks passed: subpath, source data, calculations, safe saved plans, reload, JSON export/import, mobile layout, monthly city trip estimates and the no-JavaScript price table')
   finally:server.shutdown()
