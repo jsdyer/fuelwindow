@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: '19 7,19 * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: [Check NSW FuelCheck]
+    branches: [main]
+    types: [completed]
 concurrency:
   group: fuelwindow-publication
   cancel-in-progress: false
@@ -13,15 +17,18 @@ permissions:
   contents: read
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
     outputs:
       publish: ${{ steps.identity.outputs.publish }}
+      revision: ${{ steps.snapshot.outputs.revision }}
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
           persist-credentials: ${{ github.event_name != 'pull_request' }}
       - uses: actions/setup-python@v6
         with:
@@ -70,6 +77,9 @@ jobs:
             git commit -m 'Refresh the published source edition'
             git push origin HEAD:main
           fi
+      - name: Record the tested revision
+        id: snapshot
+        run: echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -98,15 +108,32 @@ jobs:
       group: github-pages
       cancel-in-progress: false
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
+      - name: Skip an older build that finished after a more recent provider check
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILT_REVISION: ${{ needs.build.outputs.revision }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          [[ "$latest" =~ ^[0-9a-f]{40}$ && "$BUILT_REVISION" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          if [[ "$latest" == "$BUILT_REVISION" ]]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::A newer commit has superseded this build."
+          fi
       - name: Configure GitHub Pages
+        if: steps.current.outputs.deploy == 'true'
         uses: actions/configure-pages@v6
         with:
           enablement: true
       - uses: actions/deploy-pages@v5
+        if: steps.current.outputs.deploy == 'true'
         id: publish

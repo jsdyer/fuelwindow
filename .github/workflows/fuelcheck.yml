@@ -1,0 +1,48 @@
+name: Check NSW FuelCheck
+on:
+  schedule:
+    - cron: '11 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fuelwindow-publication
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test the NSW collector
+        run: python3 -m unittest discover -s tests -p 'test_fuelcheck.py' -v
+      - name: Check NSW FuelCheck prices
+        id: fuel
+        continue-on-error: true
+        env:
+          NSW_FUEL_API_KEY: ${{ secrets.NSW_FUEL_API_KEY }}
+          NSW_FUEL_API_SECRET: ${{ secrets.NSW_FUEL_API_SECRET }}
+        run: python3 scripts/fuelcheck.py
+      - name: Save the check and latest validated edition
+        run: |
+          python3 scripts/build.py
+          git add web/api-health.json
+          if test -f web/data/nsw.json; then git add web/data/nsw.json; fi
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update NSW FuelCheck status and verified snapshot'
+            git push origin HEAD:main
+          fi
+      - name: Flag an unsuccessful provider check
+        if: steps.fuel.outcome != 'success'
+        run: |
+          echo "::error::NSW data held. Inspect the Fuel Window API check before retrying."
+          exit 1
