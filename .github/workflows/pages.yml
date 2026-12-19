@@ -30,7 +30,7 @@ jobs:
         with:
           ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
           persist-credentials: ${{ github.event_name != 'pull_request' }}
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v6
