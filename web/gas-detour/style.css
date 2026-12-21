@@ -1,0 +1,79 @@
+:root { --width:68rem }
+.hero,.heading,.shortcuts,.summary div { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.hero { margin:.4rem 0 1.65rem }
+.eyebrow { font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin:0 0 .6rem; color:#16645a }
+.route { flex:0 0 22%; max-width:15rem }
+.hero h1 { max-width:21ch }
+.hero .intro { max-width:60ch }
+.comparison { display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); gap:1.35rem; align-items:start; margin-bottom:1.6rem; scroll-margin-top:1rem }
+#pumps,.receipt,#benchmarks { background:white; border-radius:.75rem; border:1px solid var(--line); padding:clamp(1rem,2.5vw,1.6rem) }
+.heading h2 { margin:0 }
+#reset-example { color:var(--blue); font-size:.85rem; text-decoration:underline; padding:0; border:none; background:white }
+#origin { margin:.1rem 0 .75rem }
+.signs label { background:var(--navy); padding:.85rem; color:white; margin:0; border-radius:.45rem }
+.signs label:last-child { background:#15594f }
+.signs b { display:inline-grid; place-items:center; width:1.4rem; height:1.4rem; background:var(--amber); color:var(--navy); border-radius:.25rem; margin-right:.25rem }
+.unit { display:flex; align-items:center; gap:.45rem; margin-top:.35rem; font-size:.88rem; white-space:nowrap }
+.unit input { flex:1; font-size:1.08rem; padding:.5rem; color:var(--navy) }
+.signs input { font-size:clamp(1.2rem,2.4vw,1.6rem); font-weight:750; letter-spacing:-.045em; border:0 }
+.lookup { font-size:.9rem; padding-bottom:.9rem; border-bottom:1px solid var(--line); margin:.7rem 0 0 }
+#pumps .pair { row-gap:0 }
+.time { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end; gap:.8rem }
+.shortcuts { gap:.4rem; margin-bottom:.35rem }
+.shortcuts button { flex:1; padding:.35rem; font-size:.88rem; line-height:1.1 }
+#pumps p:last-of-type { margin-bottom:0 }
+#validation,#warning { background:#fff2ce; color:#712c0b; padding:.65rem; border-left:4px solid #bf4900 }
+.receipt { overflow:hidden; padding-top:0 }
+#result { background:var(--navy); color:white; padding:1.5rem; margin:0 calc(-1 * clamp(1rem,2.5vw,1.6rem)); border-bottom:5px solid var(--amber) }
+#result .eyebrow { color:var(--amber) }
+#verdict { font-size:clamp(1.85rem,3vw,2.65rem); margin-bottom:.5rem; letter-spacing:-.045em }
+#explanation { margin:0; font-size:.95rem }
+.summary { margin:1rem 0 1.2rem; padding-bottom:1rem; border-bottom:2px dashed var(--line) }
+.summary div { align-items:baseline; padding:.3rem 0; gap:.6rem }
+.summary div:nth-child(3) { border-top:1px solid var(--line); font-weight:800 }
+.summary dd { margin:0; font-weight:700 }
+#detail p,.summary { font-size:.95rem }
+#detail p { margin:.5rem 0; padding-left:.8rem; border-left:3px solid #94bdb9 }
+#copy { margin-top:.65rem }
+#copy-state { margin-bottom:0 }
+#benchmarks { margin-bottom:1.6rem; scroll-margin-top:1rem }
+#benchmarks p,.method p { max-width:78ch }
+#reference-note { margin-bottom:.25rem }
+#reference-link { font-size:.9rem }
+.reference { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; align-items:end; max-width:48rem }
+.reference label { margin-top:0 }
+@media(max-width:54rem) {
+  .comparison { grid-template-columns:minmax(0,1fr) }
+  .hero { margin-top:0; margin-bottom:.9rem }
+  .hero h1 { max-width:none }
+  .hero .intro { font-size:1rem }
+  .route { max-width:20vw }
+  .time { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+}
+@media(max-width:36rem) {
+  .route { display:none }
+  .eyebrow { font-size:.7rem }
+  .pair { gap:.55rem }
+  .signs label { padding:.55rem }
+  .unit { font-size:.8rem; gap:.25rem }
+  .unit input { padding-inline:.35rem; font-size:1rem }
+  .signs input { font-size:1.13rem }
+  .reference { grid-template-columns:minmax(0,1fr) }
+  .time { grid-template-columns:minmax(0,1fr) 1.25fr; gap:.5rem }
+  .shortcuts button { font-size:.82rem }
+  #pumps label { font-size:.86rem }
+  #pumps .pair { align-items:end }
+}
+@media(max-width:23rem) {
+  .signs .unit { flex-wrap:wrap; justify-content:end }
+  .signs .unit input { flex-basis:100% }
+  .time { grid-template-columns:1fr }
+}
+
+.quick-result { display:none }
+@media screen and (max-width:54rem) {
+  .quick-result { display:flex; align-items:center; justify-content:space-between; gap:.45rem; flex-wrap:wrap; background:var(--navy); padding:.85rem 1rem; color:white; text-decoration:none; border-radius:.55rem }
+  #mobile-basis { font-weight:700; font-size:.8rem; color:var(--amber) }
+  #mobile-verdict { text-decoration:underline; text-underline-offset:.2em }
+  .comparison { gap:.8rem }
+}

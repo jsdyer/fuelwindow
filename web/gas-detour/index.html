@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>{{TITLE}} · Fuel Window</title>
+  <meta name="theme-color" content="#10263f">
+  <link rel="icon" href="../pump.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-tool-id="fuelwindow">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="../">Fuel Window</a>
+  <nav><a href="../">Atlantic prices</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav>
+</header>
+<main id="main">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Canada &nbsp; / &nbsp; Gas detour calculator</p>
+      <h1>Is cheaper gas worth the drive and wait?</h1>
+      <p class="intro">Compare two pumps for the same grade. Count only the extra kilometres and minutes you’d spend at the second stop.</p>
+    </div>
+    <svg class="route" viewBox="0 0 242 120" aria-hidden="true">
+      <circle fill="#ffbf35" cx="180" cy="51" r="44"/>
+      <path fill="#c1dada" d="M0 89l53-51 22 19 39-41 49 51 17-14 62 36Z"/>
+      <path fill="#f7fbfb" d="m91 40 23-24 25 26-15-6-7 7-11-9z"/>
+      <path fill="#226861" d="M0 82q36-30 93 1t149-17v40H0Z"/>
+      <path id="road" fill="none" d="M2 106h238M74 106c70 0 8-38 60-38h91"/>
+      <use href="#road" stroke="#10263f" stroke-width="18" stroke-linejoin="round"/>
+      <use href="#road" stroke="#ffdf94" stroke-width="2" stroke-dasharray="9 5"/>
+      <g fill="#10263f"><rect x="28" y="29" width="6" height="65"/><rect x="203" y="6" width="6" height="51"/></g>
+      <g fill="#ffbf35" stroke="#10263f" stroke-width="3"><rect x="9" y="26" width="44" height="37" rx="5"/><rect x="184" y="4" width="44" height="37" rx="5"/></g>
+      <g font-size="22" text-anchor="middle" fill="#10263f" font-weight="800"><text x="31" y="53">A</text><text x="206" y="31">B</text></g>
+    </svg>
+  </div>
+  <noscript><p>Turn on JavaScript to compare prices. For example, a 5¢/L discount on 50 L saves $2.50. Driving an extra 10 km at 8 L/100 km uses 0.8 L, worth $1.20 at 150¢/L. That leaves $1.30 before time.</p></noscript>
+  <div class="comparison" id="calculator" hidden>
+    <a class="quick-result" href="#result"><span id="mobile-basis"></span><strong id="mobile-verdict"></strong></a>
+    <form id="pumps" autocomplete="off">
+      <div class="heading"><h2>Your two stops</h2><button id="reset-example" type="button">Reset example</button></div>
+      <p id="origin" class="hint"></p>
+      <div class="pair signs">
+        <label><span><b>A</b> Nearby</span><span class="unit"><input type="number" id="near" inputmode="decimal" required step="any">¢/L</span></label>
+        <label><span><b>B</b> Detour</span><span class="unit"><input type="number" id="far" inputmode="decimal" required step="any">¢/L</span></label>
+      </div>
+      <p class="lookup">Check Québec station prices on <a href="https://regieessencequebec.ca/" target="_blank" rel="noopener noreferrer" lang="fr">Régie essence Québec</a> or <a href="#benchmarks">try a Canadian benchmark</a>.</p>
+      <div class="pair">
+        <label>Fill volume<span class="unit"><input type="number" id="litres" inputmode="decimal" required step="any">L</span></label>
+        <label>Fuel use<span class="unit"><input type="number" id="consumption" inputmode="decimal" required step="any">L/100 km</span></label>
+        <label>Extra round trip<span class="unit"><input type="number" id="km" inputmode="decimal" required step="any">km</span></label>
+        <label>Extra drive + wait<span class="unit"><input type="number" id="minutes" inputmode="decimal" required step="any">min</span></label>
+      </div>
+      <div class="time">
+        <label>Value of time<span class="unit"><input type="number" id="hourly" inputmode="decimal" required step="any">$/h</span></label>
+        <div class="shortcuts"><button class="secondary" type="button" id="skip-time">Cash only</button><button class="secondary" type="button" id="include-time">Try $20/h</button></div>
+      </div>
+      <p class="hint">On your usual route? Set extra km to 0. Set $/h to 0 to ignore time.</p>
+      <p id="validation" role="alert" hidden></p>
+    </form>
+    <div class="receipt">
+      <div id="result" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow" id="basis"></p>
+        <h2 id="verdict"></h2>
+        <p id="explanation"></p>
+      </div>
+      <div id="detail">
+        <dl class="summary">
+          <div><dt>Price difference on your fill</dt><dd id="gross"></dd></div>
+          <div><dt>Extra fuel <span id="burn"></span></dt><dd id="driving"></dd></div>
+          <div><dt>Cash savings</dt><dd id="cash"></dd></div>
+          <div><dt>Value of extra time</dt><dd id="time"></dd></div>
+        </dl>
+        <h3>Where you break even</h3>
+        <p id="distance-limit"></p>
+        <p id="minute-limit"></p>
+        <p id="price-limit"></p>
+      </div>
+      <button id="copy" type="button">Copy comparison link</button>
+      <p class="hint" id="copy-state" role="status"></p>
+      <input type="text" readonly id="manual-copy" aria-label="Comparison link" hidden>
+    </div>
+  </div>
+  <section id="benchmarks" hidden>
+    <h2>Try a Canadian benchmark</h2>
+    <p>Use a monthly average for regular self-serve gasoline or a regulated maximum for A. Enter a price for the same fuel at B. Check both actual pump prices before leaving.</p>
+    <div class="reference">
+      <div><label for="benchmark">City average or Atlantic limit</label><select id="benchmark"></select></div>
+      <button id="apply" type="button">Use for A</button>
+    </div>
+    <p id="reference-note" aria-live="polite"></p>
+    <a id="reference-link" rel="noreferrer"></a>
+    <p id="warning" role="status" hidden></p>
+  </section>
+  <section class="method">
+    <h2>How the comparison works</h2>
+    <p>Multiply the price difference by the litres you need. For example, 5¢/L off 50 L saves $2.50. An extra 10 km at 8 L/100 km uses 0.8 L, worth $1.20 at 150¢/L. You keep $1.30 in cash. If 12 extra minutes are worth $4 to you, the detour costs $2.70 more overall.</p>
+    <p>Fuel Window values extra driving fuel at B’s price, so both options leave you with the same useful fuel. It uses Canadian dollars, rounds only for display and excludes idling, wear, rewards and fees. A shared link includes the seven numbers, including your hourly value. No location is needed.</p>
+    <p><a href="../city-trip-cost.html">Estimate a whole trip</a> · <a href="../#vehicles">Compare two vehicles</a> · <a href="../../carbench/">Look up fuel use in Car Bench</a></p>
+    <p class="hint" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+  </section>
+</main>
+<footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">Fuel Window</a>{{ISSUE_LINK}}</footer>
+<script id="detour-data" type="application/json">{{DETOUR_DATA}}</script>
+<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
+</body>
+</html>

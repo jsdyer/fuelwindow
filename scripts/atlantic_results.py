@@ -72,6 +72,8 @@ The official schedule can change between checks. <a href="{escape(nb['url'],quot
 <script type="module" src="../../nl-history.mjs"></script>'''))
     if (stage / 'nsw/index.html').is_file():
         urls.append('https://coolcode.ca' + tool['url'] + 'nsw/')
+    if (stage / 'gas-detour/index.html').is_file():
+        urls.append('https://coolcode.ca' + tool['url'] + 'gas-detour/')
     root = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in urls:
         ET.SubElement(ET.SubElement(root, 'url'),'loc').text = url

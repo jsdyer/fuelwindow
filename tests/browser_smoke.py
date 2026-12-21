@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json,os,shutil,tempfile,threading
 from playwright.sync_api import sync_playwright
+from browser_detour import check_detour
 ROOT=Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -181,6 +182,7 @@ def main():
     city.locator('#prices tr').first.wait_for()
     assert city.locator('#price').input_value()=='nb-standard-regular-self'
     assert 'Up to' in city.locator('#fill').inner_text()
+    check_detour(browser, f'http://127.0.0.1:{server.server_port}/fuelwindow/')
     check_nsw(browser, f'http://127.0.0.1:{server.server_port}/fuelwindow/')
     browser.close()
    print('Browser checks passed: subpath, source data, calculations, safe saved plans, reload, JSON export/import, mobile layout, monthly city trip estimates and the no-JavaScript price table')

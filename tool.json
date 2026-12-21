@@ -1,10 +1,13 @@
 {
   "id": "fuelwindow",
   "title": "Fuel Window",
-  "description": "Compare Atlantic Canadian fuel prices, check Canadian city trip costs and Newfoundland and Labrador history, or price a fill at two New South Wales stations.",
+  "description": "Is cheaper gas worth the drive and wait? Compare Canadian fuel costs, Atlantic price limits, city averages and Newfoundland and Labrador history, or two NSW stations.",
   "category": "money",
   "tags": [
     "fuel",
+    "gas detour calculator",
+    "pump prices",
+    "break-even distance",
     "Nova Scotia",
     "PEI",
     "trip cost",

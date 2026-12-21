@@ -63,6 +63,33 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
+    def test_detour_is_indexable_and_expands_with_safe_offline_coverage(self):
+        path = self.root / 'web/data/city-prices.json'
+        data = json.loads(path.read_text())
+        extra = {'id': 'sample', 'city': 'Example </script><img onerror=1>',
+                 'prices': {data['edition']: 152.4}}
+        data['cities'].append(extra)
+        data['cities'].append({'id': 'missing', 'city': 'No current month', 'prices': {}})
+        path.write_text(json.dumps(data))
+        build(self.root)
+        dist = self.root / 'dist'
+        page = (dist / 'gas-detour/index.html').read_text()
+        url = 'https://coolcode.ca/fuelwindow/gas-detour/'
+        self.assertIn(url, (dist / 'sitemap.xml').read_text())
+        self.assertIn(f'rel="canonical" href="{url}"', page)
+        self.assertIn('/assets/tool-metrics.js', page)
+        self.assertIn('application/ld+json', page)
+        self.assertIn('href="./gas-detour/"', (dist / 'index.html').read_text())
+        self.assertIn('href="./gas-detour/"', (dist / 'city-trip-cost.html').read_text())
+        self.assertNotIn('</script><img', page)
+        self.assertNotIn('{{', page)
+        payload = json.loads(page.split('id="detour-data" type="application/json">')[1].split('</script>')[0])
+        averages = payload['groups'][0]['prices']
+        self.assertEqual(averages[-1]['city'], extra['city'])
+        self.assertFalse(any(r['id'] == 'missing' for r in averages))
+        self.assertFalse(any(p['fuel'] == 'furnace' for g in payload['groups'][1:] for p in g['prices']))
+        self.assertRegex((dist / 'gas-detour/app.mjs').read_text(), r"'\.\./model\.mjs\?v=[a-f0-9]{16}'")
+
     def test_nsw_assets_share_a_version_and_have_an_indexed_entry(self):
         build(self.root)
         dist = self.root / 'dist'

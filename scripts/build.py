@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from atlantic_results import write_results
 from city_trip_page import write_city_page
+from detour_page import write_detour_page
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,6 +136,7 @@ def build(root=ROOT):
         page = add_search_metadata(page, tool, category="FinanceApplication")
         index.write_text(page, encoding="utf-8")
         write_city_page(stage, tool, {k: v if on_coolcode else "" for k, v in reporting.items()})
+        write_detour_page(stage, tool, {k: v if on_coolcode else "" for k, v in reporting.items()})
         write_results(stage, tool)
         nsw = stage / "nsw/index.html"
         if on_coolcode and nsw.is_file():

@@ -146,3 +146,7 @@ select#edition { max-width:22rem; margin-bottom:1rem }
   .vehicle-receipt { grid-area:1/2; position:sticky; top:4rem }
   .return-to-gap { display:none }
 }
+
+.task-links { align-items:center }
+.detour-link { background:var(--amber); color:var(--navy); border-radius:.35rem; display:inline-block; padding:.6rem .8rem; font-weight:700; text-decoration:none }
+.detour-link:hover { text-decoration:underline }

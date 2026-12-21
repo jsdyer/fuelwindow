@@ -3,6 +3,13 @@
   "litres": 50,
   "distance": 250,
   "consumption": 8,
+  "detour": {
+    "near": 155,
+    "far": 150,
+    "km": 10,
+    "minutes": 12,
+    "hourly": 0
+  },
   "max_saved": 100,
   "stale_hours": 48
 }
