@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "last_attempt_at": "2026-12-22T01:24:27+00:00",
+  "last_attempt_at": "2026-12-22T09:30:23+00:00",
   "sources": [
     {
       "id": "ns",
       "label": "Nova Scotia Energy Board",
       "url": "https://nserbt.ca/nseb/mandates/gasoline-diesel-pricing/gasoline-diesel-prices-zone-map",
-      "checked_at": "2026-12-22T01:24:27+00:00",
+      "checked_at": "2026-12-22T09:30:23+00:00",
       "status": "ok",
       "sha256": "318e468b5a35135ab849d007a74b2713f1031a7c3f5089531bf2ec27b0ac36a8",
       "prices": [
@@ -136,7 +136,7 @@
       "id": "pei",
       "label": "PEI Island Regulatory and Appeals Commission",
       "url": "https://irac.pe.ca/petrol/current-petroleum-prices/",
-      "checked_at": "2026-12-22T01:24:27+00:00",
+      "checked_at": "2026-12-22T09:30:23+00:00",
       "status": "ok",
       "sha256": "40a346ea7dadb9cdd3d2cd25a45eac191569e8b69be71188ae2f99f764f17ade",
       "prices": [
@@ -244,7 +244,7 @@
       "id": "nb",
       "label": "New Brunswick Energy and Utilities Board",
       "url": "https://nbeub.ca/images/documents/petroleum_pricing/currentmaximumpriceenglish.pdf",
-      "checked_at": "2026-12-22T01:24:27+00:00",
+      "checked_at": "2026-12-22T09:30:23+00:00",
       "status": "ok",
       "sha256": "29e032b4a7bbdd0385c1c4b4e24d1bf0e8ac760fcdc8fd825b26afcbcb004842",
       "prices": [
