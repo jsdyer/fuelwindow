@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "last_attempt_at": "2026-12-24T23:27:31+00:00",
+  "last_attempt_at": "2026-12-25T09:25:44+00:00",
   "sources": [
     {
       "id": "ns",
       "label": "Nova Scotia Energy Board",
       "url": "https://nserbt.ca/nseb/mandates/gasoline-diesel-pricing/gasoline-diesel-prices-zone-map",
-      "checked_at": "2026-12-24T23:27:31+00:00",
+      "checked_at": "2026-12-25T09:25:44+00:00",
       "status": "ok",
-      "sha256": "644ef9691469f060ecc0bd9e0ade27e8ed961a175d877c34afbc8a55ad5f7a02",
+      "sha256": "f3aa34999e6fc5126a1ddd2a7837bf0153653f592babf25d264d51aa54cf5e3b",
       "prices": [
         {
           "id": "ns-zone1-regular-self",
@@ -16,9 +16,9 @@
           "zone": "Zone 1",
           "fuel": "regular",
           "service": "self",
-          "min": 149.6,
-          "max": 152.5,
-          "effective_date": "2026-12-18"
+          "min": 152.9,
+          "max": 155.8,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone1-diesel-self",
@@ -26,9 +26,9 @@
           "zone": "Zone 1",
           "fuel": "diesel",
           "service": "self",
-          "min": 198.0,
-          "max": 201.0,
-          "effective_date": "2026-12-18"
+          "min": 201.4,
+          "max": 204.3,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone2-regular-self",
@@ -36,9 +36,9 @@
           "zone": "Zone 2",
           "fuel": "regular",
           "service": "self",
-          "min": 150.1,
-          "max": 153.1,
-          "effective_date": "2026-12-18"
+          "min": 153.4,
+          "max": 156.4,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone2-diesel-self",
@@ -46,9 +46,9 @@
           "zone": "Zone 2",
           "fuel": "diesel",
           "service": "self",
-          "min": 198.6,
-          "max": 201.5,
-          "effective_date": "2026-12-18"
+          "min": 201.9,
+          "max": 204.9,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone3-regular-self",
@@ -56,9 +56,9 @@
           "zone": "Zone 3",
           "fuel": "regular",
           "service": "self",
-          "min": 150.6,
-          "max": 153.6,
-          "effective_date": "2026-12-18"
+          "min": 153.9,
+          "max": 156.9,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone3-diesel-self",
@@ -66,9 +66,9 @@
           "zone": "Zone 3",
           "fuel": "diesel",
           "service": "self",
-          "min": 199.0,
-          "max": 202.0,
-          "effective_date": "2026-12-18"
+          "min": 202.4,
+          "max": 205.4,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone4-regular-self",
@@ -76,9 +76,9 @@
           "zone": "Zone 4",
           "fuel": "regular",
           "service": "self",
-          "min": 150.7,
-          "max": 153.7,
-          "effective_date": "2026-12-18"
+          "min": 154.0,
+          "max": 157.0,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone4-diesel-self",
@@ -86,9 +86,9 @@
           "zone": "Zone 4",
           "fuel": "diesel",
           "service": "self",
-          "min": 199.1,
-          "max": 202.1,
-          "effective_date": "2026-12-18"
+          "min": 202.5,
+          "max": 205.5,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone5-regular-self",
@@ -96,9 +96,9 @@
           "zone": "Zone 5",
           "fuel": "regular",
           "service": "self",
-          "min": 150.7,
-          "max": 153.7,
-          "effective_date": "2026-12-18"
+          "min": 154.0,
+          "max": 157.0,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone5-diesel-self",
@@ -106,9 +106,9 @@
           "zone": "Zone 5",
           "fuel": "diesel",
           "service": "self",
-          "min": 199.1,
-          "max": 202.1,
-          "effective_date": "2026-12-18"
+          "min": 202.5,
+          "max": 205.5,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone6-regular-self",
@@ -116,9 +116,9 @@
           "zone": "Zone 6",
           "fuel": "regular",
           "service": "self",
-          "min": 151.5,
-          "max": 154.5,
-          "effective_date": "2026-12-18"
+          "min": 154.8,
+          "max": 157.8,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "ns-zone6-diesel-self",
@@ -126,9 +126,9 @@
           "zone": "Zone 6",
           "fuel": "diesel",
           "service": "self",
-          "min": 199.9,
-          "max": 202.9,
-          "effective_date": "2026-12-18"
+          "min": 203.3,
+          "max": 206.3,
+          "effective_date": "2026-12-25"
         }
       ]
     },
@@ -136,7 +136,7 @@
       "id": "pei",
       "label": "PEI Island Regulatory and Appeals Commission",
       "url": "https://irac.pe.ca/petrol/current-petroleum-prices/",
-      "checked_at": "2026-12-24T23:27:31+00:00",
+      "checked_at": "2026-12-25T09:25:44+00:00",
       "status": "ok",
       "sha256": "c82756d945132bfa2f14b469a3f54e3947fdbd6f5ee31f76534e2ce4ea6e19fd",
       "prices": [
@@ -236,9 +236,9 @@
       "id": "nb",
       "label": "New Brunswick Energy and Utilities Board",
       "url": "https://nbeub.ca/images/documents/petroleum_pricing/currentmaximumpriceenglish.pdf",
-      "checked_at": "2026-12-24T14:50:23+00:00",
-      "status": "retained",
-      "sha256": "29e032b4a7bbdd0385c1c4b4e24d1bf0e8ac760fcdc8fd825b26afcbcb004842",
+      "checked_at": "2026-12-25T09:25:44+00:00",
+      "status": "ok",
+      "sha256": "12d0984301d08afb053a48a2db145e6603ca92662e8bede4b762a55b5d893967",
       "prices": [
         {
           "id": "nb-standard-regular-self",
@@ -247,8 +247,8 @@
           "fuel": "regular",
           "service": "self",
           "min": null,
-          "max": 152.7,
-          "effective_date": "2026-12-18"
+          "max": 156.2,
+          "effective_date": "2026-12-25"
         },
         {
           "id": "nb-standard-diesel-self",
@@ -257,12 +257,10 @@
           "fuel": "diesel",
           "service": "self",
           "min": null,
-          "max": 209.4,
-          "effective_date": "2026-12-18"
+          "max": 213.9,
+          "effective_date": "2026-12-25"
         }
-      ],
-      "last_error": "URLError",
-      "last_attempt_at": "2026-12-24T23:27:31+00:00"
+      ]
     }
   ],
   "history": [
@@ -2135,6 +2133,160 @@
           "min": null,
           "max": 145.0,
           "effective_date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "source": "ns",
+      "signature": "6adf96272262ac51ce550021d22dcd31e42b690525a201ee0df935b7667ce42c",
+      "captured_at": "2026-12-25T09:25:44+00:00",
+      "prices": [
+        {
+          "id": "ns-zone1-regular-self",
+          "province": "NS",
+          "zone": "Zone 1",
+          "fuel": "regular",
+          "service": "self",
+          "min": 152.9,
+          "max": 155.8,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone1-diesel-self",
+          "province": "NS",
+          "zone": "Zone 1",
+          "fuel": "diesel",
+          "service": "self",
+          "min": 201.4,
+          "max": 204.3,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone2-regular-self",
+          "province": "NS",
+          "zone": "Zone 2",
+          "fuel": "regular",
+          "service": "self",
+          "min": 153.4,
+          "max": 156.4,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone2-diesel-self",
+          "province": "NS",
+          "zone": "Zone 2",
+          "fuel": "diesel",
+          "service": "self",
+          "min": 201.9,
+          "max": 204.9,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone3-regular-self",
+          "province": "NS",
+          "zone": "Zone 3",
+          "fuel": "regular",
+          "service": "self",
+          "min": 153.9,
+          "max": 156.9,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone3-diesel-self",
+          "province": "NS",
+          "zone": "Zone 3",
+          "fuel": "diesel",
+          "service": "self",
+          "min": 202.4,
+          "max": 205.4,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone4-regular-self",
+          "province": "NS",
+          "zone": "Zone 4",
+          "fuel": "regular",
+          "service": "self",
+          "min": 154.0,
+          "max": 157.0,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone4-diesel-self",
+          "province": "NS",
+          "zone": "Zone 4",
+          "fuel": "diesel",
+          "service": "self",
+          "min": 202.5,
+          "max": 205.5,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone5-regular-self",
+          "province": "NS",
+          "zone": "Zone 5",
+          "fuel": "regular",
+          "service": "self",
+          "min": 154.0,
+          "max": 157.0,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone5-diesel-self",
+          "province": "NS",
+          "zone": "Zone 5",
+          "fuel": "diesel",
+          "service": "self",
+          "min": 202.5,
+          "max": 205.5,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone6-regular-self",
+          "province": "NS",
+          "zone": "Zone 6",
+          "fuel": "regular",
+          "service": "self",
+          "min": 154.8,
+          "max": 157.8,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "ns-zone6-diesel-self",
+          "province": "NS",
+          "zone": "Zone 6",
+          "fuel": "diesel",
+          "service": "self",
+          "min": 203.3,
+          "max": 206.3,
+          "effective_date": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "source": "nb",
+      "signature": "a028ad0a3577b41a86eebbeda208531bb6023f6b468d4e600a4c99a641b7e0cc",
+      "captured_at": "2026-12-25T09:25:44+00:00",
+      "prices": [
+        {
+          "id": "nb-standard-regular-self",
+          "province": "NB",
+          "zone": "Standard delivery allowance (excludes Grand Manan)",
+          "fuel": "regular",
+          "service": "self",
+          "min": null,
+          "max": 156.2,
+          "effective_date": "2026-12-25"
+        },
+        {
+          "id": "nb-standard-diesel-self",
+          "province": "NB",
+          "zone": "Standard delivery allowance (excludes Grand Manan)",
+          "fuel": "diesel",
+          "service": "self",
+          "min": null,
+          "max": 213.9,
+          "effective_date": "2026-12-25"
         }
       ]
     }
